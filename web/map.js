@@ -4,6 +4,16 @@
 // Layout is schematic: real positions, spread out by rank, snapped to a grid, drawn at 0/45/90°.
 
 const DATA = JSON.parse(document.getElementById('georings-data').textContent);
+// This map is Earth. Off-world stations (the Moon, Mars) live in the directory under Regional › Off-world.
+{
+  const away = new Set(DATA.sites.filter((s) => s.place.body).map((s) => s.slug));
+  if (away.size) {
+    DATA.sites = DATA.sites.filter((s) => !away.has(s.slug));
+    DATA.metros = DATA.metros.filter((m) => !m.body);
+    for (const r of DATA.rings) { r.all = r.all.filter((s) => !away.has(s)); r.members = r.members.filter((s) => !away.has(s)); }
+    for (const id of Object.keys(DATA.spots || {})) if (DATA.spots[id].sites.some((s) => away.has(s))) delete DATA.spots[id];
+  }
+}
 const S = Object.fromEntries(DATA.sites.map((s) => [s.slug, s]));
 const R = Object.fromEntries(DATA.rings.map((r) => [r.id, r]));
 const M = Object.fromEntries(DATA.metros.map((m) => [m.id, m]));
@@ -281,7 +291,9 @@ function render() {
     const color = hl && inf.lines.includes(hl) ? R[hl].color : R[inf.type?.[0] || inf.lines[0]]?.color || '#1b1d22';
     let g = `<g class="station${dim}" data-id="${esc(nd.id)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${inf.r + 9}" fill="transparent"/>`;
     if (sel) g += `<circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="${inf.r + 6}" stroke="${hl ? R[hl].color : '#1b1d22'}"/>`;
-    const dashed = nd.kind === 'site' && nd.sites.every((s) => s.status === 'dormant') ? ' stroke-dasharray="3 3"' : '';
+    // Dormant: dashed. Inspired-by (not a real spot): dotted, like a planned station on a transit map.
+    const dashed = nd.kind === 'site' && nd.sites.every((s) => s.status === 'dormant') ? ' stroke-dasharray="3 3"'
+      : nd.kind === 'site' && nd.sites.every((s) => s.fidelity === 'inspired') ? ' stroke-dasharray="0.5 3" stroke-linecap="round"' : '';
     if (nd.kind === 'hub') {
       g += `<circle class="dot" cx="${f1(x)}" cy="${f1(y)}" r="${f1(inf.r)}" fill="#fff" stroke="#1b1d22" stroke-width="${nd.metro.loop ? 5 : 3.5}"/>`;
       if (nd.metro.loop) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(inf.r - 6)}" fill="none" stroke="#1b1d22" stroke-width="1.5"/>`;
@@ -540,7 +552,8 @@ function renderPostcard() {
   const img = $('.pc-front img', pc);
   if (s.thumb) img.src = s.thumb; else img.removeAttribute('src');
   $('.pc-front', pc).href = s.url;
-  $('.pc-greet strong', pc).textContent = /^\d/.test(s.era || '') ? `${s.place.name}, ${s.era.replace('-', '–')}` : s.place.name;
+  const yr = (y) => (/BC$/.test(y) ? y.replace(/BC$/, ' BC') : +y < 1000 ? `AD ${y}` : y);
+  $('.pc-greet strong', pc).textContent = /^\d/.test(s.era || '') ? `${s.place.name}, ${s.era.split('-').map(yr).join('–')}` : s.place.name;
   const metroName = M[s.metro].name.toUpperCase();
   $('.stamp-ring', pc).textContent = `GEORINGS · ${metroName} · `.repeat(3).slice(0, 52);
   $('.stamp-num', pc).textContent = `No. ${s.number}`;

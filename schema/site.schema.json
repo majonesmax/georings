@@ -17,9 +17,10 @@
       "properties": {
         "name": { "type": "string", "maxLength": 80 },
         "region": { "type": "string", "maxLength": 60 },
-        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO code; AQ for Antarctica." },
         "lat": { "type": "number", "minimum": -90, "maximum": 90 },
-        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "body": { "enum": ["moon", "mars"], "description": "For real places off Earth. Coordinates are on that body. Leave out for Earth." }
       }
     },
     "rings": {
@@ -38,7 +39,8 @@
     "source": { "type": "string", "maxLength": 60, "description": "Where the entry came from: seed, issue #12, r/threejs…" },
     "added": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "scale": { "enum": ["room", "building", "grounds", "neighborhood", "city", "region"], "description": "How much of the world it models. grounds = a park, campus, airport or theme park." },
-    "era": { "type": "string", "pattern": "^(live|present|\\d{3,4}(-\\d{3,4})?)$", "description": "When: live (real-time data), present, a year (1980) or a range (1975-1985)." },
+    "era": { "type": "string", "pattern": "^(live|present|\\d{1,4}(BC)?(-\\d{1,4}(BC)?)?)$", "description": "When: live (real-time data), present, a year (1980, 48BC) or a range (1975-1985, 300BC-48BC)." },
+    "fidelity": { "enum": ["real", "inspired"], "description": "real (default): a real place. inspired: not a real spot but inspired by a real place, placed to 1 decimal (about 10 km)." },
     "address": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,39}/[A-Z][A-Za-z0-9]{1,39}/[1-9]\\d{3,5}$", "description": "Permanent plot address, assigned at intake." },
     "image": { "type": "string", "pattern": "^https://", "description": "Optional thumbnail override; skips the automatic screenshot." }
   }

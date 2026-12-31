@@ -25,11 +25,17 @@ export function renderFields(root, rings, v = {}) {
 
   <fieldset>
     <legend><span>2</span>Where</legend>
+    <div class="wide"><p class="label">This place is</p><div class="size-picks two">
+      <label class="size-pick"><input type="radio" name="fidelity" value="real"${v.fidelity !== 'inspired' ? ' checked' : ''}><b>A real place</b><small>somewhere you could go, now or in its time</small></label>
+      <label class="size-pick"><input type="radio" name="fidelity" value="inspired"${v.fidelity === 'inspired' ? ' checked' : ''}><b>Inspired by one</b><small>not a real spot, like a cozy cabin "somewhere in Antarctica"</small></label>
+    </div><small class="hint" data-for="inspired" hidden>Give the real place it's inspired by. It's placed loosely, at about 10 km, and marked as inspired.</small></div>
     <label>Place name <input name="place" required maxlength="80" placeholder="Fort Snelling, LAX, Echo Park…" value="${esc(v.place?.name)}"></label>
     <label>Coordinates <input name="coords" required placeholder="44.885, -93.222" value="${esc(coords)}" inputmode="decimal" spellcheck="false">
       <small class="hint">In Google Maps, right-click a spot and click the numbers to copy them. A landmark or the airport you watch is perfect. Kept to about 100 m, or about 1 km for homes.</small></label>
     <label>Neighborhood <em>optional</em> <input name="neighborhood" maxlength="40" placeholder="${esc(hood || 'Westchester')}">
       <small class="hint">The part of your address after the city: ${location.host}/LosAngeles/<b>Westchester</b>/1042. ${v.address ? 'Leave blank to keep it.' : 'We pick one if you leave it blank.'}</small></label>
+    <label>On <select name="body">${[['', 'Earth'], ['moon', 'The Moon'], ['mars', 'Mars']].map(([id, name]) => `<option value="${id}"${(v.place?.body || '') === id ? ' selected' : ''}>${name}</option>`).join('')}</select>
+      <small class="hint">Off Earth, use that world's latitude and longitude. Those stations are filed under Off-world.</small></label>
     <div class="pair">
       <label>Region <em>optional</em> <input name="region" maxlength="60" placeholder="Minnesota" value="${esc(v.place?.region)}"></label>
       <label>Country <em>optional</em> <input name="country" maxlength="2" placeholder="US" value="${esc(v.place?.country)}" style="text-transform:uppercase"></label>
@@ -43,7 +49,7 @@ export function renderFields(root, rings, v = {}) {
       <small class="hint">Home stations are held for a quick human check before they go live, and only ever shown at neighborhood level.</small></div>
     <div class="wide"><p class="label">Size</p><div class="size-picks">${SIZES.map(([id, name, hint]) =>
       `<label class="size-pick"><input type="radio" name="scale" value="${id}" required${v.scale === id ? ' checked' : ''}><b>${name}</b><small>${hint}</small></label>`).join('')}</div></div>
-    <label>Era <em>optional</em> <input name="era" maxlength="9" placeholder="live, 1980 or 1975-1985" value="${esc(v.era && v.era !== 'present' ? v.era : '')}">
+    <label>Era <em>optional</em> <input name="era" maxlength="20" placeholder="live, 1980, 48 BC or 1975-1985" value="${esc(v.era && v.era !== 'present' ? v.era : '')}">
       <small class="hint">Blank means the present day. <b>live</b> if it shows real-time data.</small></label>
     <label>Tags <em>optional</em> <input name="tags" maxlength="200" placeholder="threejs, spotting, night" value="${esc((v.tags || []).join(', '))}"></label>
   </fieldset>
@@ -67,6 +73,9 @@ export function renderFields(root, rings, v = {}) {
     for (const b of root.querySelectorAll('input[name="rings"]')) b.disabled = !b.checked && picked.length >= 3;
   });
   root.dispatchEvent(new Event('change'));
+  const insp = () => (root.querySelector('[data-for="inspired"]').hidden = !root.querySelector('input[name="fidelity"][value="inspired"]').checked);
+  root.addEventListener('change', insp);
+  insp();
 }
 
 /** Reads the form into the API's input shape, or returns { errors }. */
@@ -84,7 +93,8 @@ export function readFields(form) {
       url: g('url'),
       title: g('title'),
       description: g('description'),
-      place: { name: g('place'), region: g('region'), country: g('country').toUpperCase(), lat: Number(m[1]), lon: Number(m[2]) },
+      place: { name: g('place'), region: g('region'), country: g('country').toUpperCase(), lat: Number(m[1]), lon: Number(m[2]), body: g('body') },
+      fidelity: g('fidelity') || 'real',
       neighborhood: g('neighborhood'),
       rings,
       scale: g('scale'),

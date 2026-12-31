@@ -1,11 +1,100 @@
 {
   "continents": {
-    "North America": ["US", "CA", "MX", "GT", "CR", "PA", "CU", "JM", "PR", "DO", "BS"],
-    "South America": ["BR", "AR", "CL", "CO", "PE", "UY", "EC", "VE", "BO", "PY"],
-    "Europe": ["GB", "IE", "FR", "DE", "NL", "BE", "LU", "CH", "AT", "IT", "ES", "PT", "DK", "NO", "SE", "FI", "IS", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "HR", "SI", "RS", "EE", "LV", "LT", "UA", "TR"],
-    "Asia": ["JP", "KR", "CN", "TW", "HK", "SG", "MY", "TH", "VN", "PH", "ID", "IN", "AE", "QA", "IL", "SA"],
-    "Oceania": ["AU", "NZ", "FJ"],
-    "Africa": ["ZA", "EG", "MA", "KE", "NG", "GH", "ET", "TZ"]
+    "North America": [
+      "US",
+      "CA",
+      "MX",
+      "GT",
+      "CR",
+      "PA",
+      "CU",
+      "JM",
+      "PR",
+      "DO",
+      "BS"
+    ],
+    "South America": [
+      "BR",
+      "AR",
+      "CL",
+      "CO",
+      "PE",
+      "UY",
+      "EC",
+      "VE",
+      "BO",
+      "PY"
+    ],
+    "Europe": [
+      "GB",
+      "IE",
+      "FR",
+      "DE",
+      "NL",
+      "BE",
+      "LU",
+      "CH",
+      "AT",
+      "IT",
+      "ES",
+      "PT",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "IS",
+      "PL",
+      "CZ",
+      "SK",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "HR",
+      "SI",
+      "RS",
+      "EE",
+      "LV",
+      "LT",
+      "UA",
+      "TR"
+    ],
+    "Asia": [
+      "JP",
+      "KR",
+      "CN",
+      "TW",
+      "HK",
+      "SG",
+      "MY",
+      "TH",
+      "VN",
+      "PH",
+      "ID",
+      "IN",
+      "AE",
+      "QA",
+      "IL",
+      "SA"
+    ],
+    "Oceania": [
+      "AU",
+      "NZ",
+      "FJ"
+    ],
+    "Africa": [
+      "ZA",
+      "EG",
+      "MA",
+      "KE",
+      "NG",
+      "GH",
+      "ET",
+      "TZ"
+    ],
+    "Antarctica": [
+      "AQ"
+    ]
   },
   "tagLabels": {
     "threejs": "Three.js",
@@ -20,7 +109,17 @@
     "gtfs": "GTFS",
     "atc-audio": "ATC Audio"
   },
-  "builtWith": ["threejs", "webgpu", "babylonjs", "maplibre", "cesium", "gaussian-splats", "unity", "godot", "p5js"],
+  "builtWith": [
+    "threejs",
+    "webgpu",
+    "babylonjs",
+    "maplibre",
+    "cesium",
+    "gaussian-splats",
+    "unity",
+    "godot",
+    "p5js"
+  ],
   "subcategoryMin": 2,
   "listAllUpTo": 40
 }

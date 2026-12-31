@@ -31,18 +31,28 @@ export function normalizeUrl(u) {
 
 const SITE_KEYS = new Set([
   '$schema', 'slug', 'url', 'title', 'description', 'place', 'rings', 'tags',
-  'author', 'claimed', 'badge', 'source', 'added', 'image', 'address', 'scale', 'era', 'editKey',
+  'author', 'claimed', 'badge', 'source', 'added', 'image', 'address', 'scale', 'era', 'editKey', 'fidelity',
 ]);
 
 // How much of the world a site models, smallest first.
 export const SCALES = ['room', 'building', 'grounds', 'neighborhood', 'city', 'region'];
 // When it is: "live" (real-time data), "present" (today, not live), a year "1980" or a range "1975-1985".
-export const ERA_RE = /^(live|present|\d{3,4}(?:-\d{3,4})?)$/;
+// Years before year 1 end in BC: "48BC", "300BC-48BC", "27BC-14".
+export const ERA_RE = /^(live|present|\d{1,4}(?:BC)?(?:-\d{1,4}(?:BC)?)?)$/;
+/** A year token as a number on one timeline: "48BC" is -48, "1980" is 1980. */
+export const yearOf = (t) => (/BC$/.test(t) ? -parseInt(t, 10) : parseInt(t, 10));
+// How true to life it is. "real" (the default): a real place, placed where it is. "inspired": not a real
+// spot but inspired by a real place, like a cozy Antarctic retreat; placed loosely, at about 10 km.
+export const FIDELITIES = ['real', 'inspired'];
+export const isInspired = (site) => site.fidelity === 'inspired';
+// Real places that aren't on Earth. Coordinates are on that body; they never share a map, metro or spot with Earth.
+export const BODIES = { moon: 'The Moon', mars: 'Mars' };
+export const bodyOf = (p) => p?.body || 'earth';
 // Sites on these lines are someone's home: coordinates are kept to 2 decimals (about 1 km).
 export const PRIVATE_RINGS = ['home'];
 export const isPrivate = (site) => (site.rings || []).some((r) => PRIVATE_RINGS.includes(r));
 const decimals = (n) => (String(n).split('.')[1] || '').length;
-const PLACE_KEYS = new Set(['name', 'region', 'country', 'lat', 'lon']);
+const PLACE_KEYS = new Set(['name', 'region', 'country', 'lat', 'lon', 'body']);
 
 const str = (v, min, max) => typeof v === 'string' && v.trim().length >= min && v.length <= max;
 
@@ -70,6 +80,8 @@ export function validateSite(site, ringIds) {
     if (p.country !== undefined && !/^[A-Z]{2}$/.test(p.country)) e.push('place.country must be a 2-letter code like US');
     if (typeof p.lat !== 'number' || p.lat < -90 || p.lat > 90) e.push('place.lat must be a number between -90 and 90');
     if (typeof p.lon !== 'number' || p.lon < -180 || p.lon > 180) e.push('place.lon must be a number between -180 and 180');
+    if (p.body !== undefined && !BODIES[p.body]) e.push(`place.body must be one of ${Object.keys(BODIES).join(', ')} (leave it out for Earth)`);
+    if (p.body !== undefined && p.country !== undefined) e.push('place.country is only for places on Earth');
   }
 
   if (!Array.isArray(site.rings) || site.rings.length < 1 || site.rings.length > 3) e.push('rings must list 1 to 3 rings');
@@ -99,8 +111,10 @@ export function validateSite(site, ringIds) {
   if (site.scale !== undefined && !SCALES.includes(site.scale)) e.push(`scale must be one of ${SCALES.join(', ')}`);
   if (site.era !== undefined) {
     if (!ERA_RE.test(site.era)) e.push('era must be live, present, a year like 1980 or a range like 1975-1985');
-    else if (/-/.test(site.era) && +site.era.split('-')[0] > +site.era.split('-')[1]) e.push('era range must run from earlier to later');
+    else if (/-/.test(site.era) && yearOf(site.era.split('-')[0]) > yearOf(site.era.split('-')[1])) e.push('era range must run from earlier to later');
   }
+  if (site.fidelity !== undefined && !FIDELITIES.includes(site.fidelity)) e.push(`fidelity must be one of ${FIDELITIES.join(', ')}`);
+  if (p && isInspired(site) && (decimals(p.lat) > 1 || decimals(p.lon) > 1)) e.push('inspired places keep coordinates to 1 decimal (about 10 km): they stand for a region, not a spot');
   if (p && isPrivate(site) && (decimals(p.lat) > 2 || decimals(p.lon) > 2)) e.push('home sites keep coordinates to 2 decimals (about 1 km), for privacy');
   if (site.address !== undefined && !ADDRESS_RE.test(site.address)) e.push('address must look like LosAngeles/Westchester/1042');
   if (site.editKey !== undefined && !EDIT_KEY_RE.test(site.editKey)) e.push('editKey must be sha256: followed by 64 hex digits');
@@ -138,6 +152,8 @@ export function validateAll(sites, rings, closed = []) {
 export const isDormant = (health, slug, threshold) => (health[slug]?.failures || 0) >= threshold;
 
 export function haversine(a, b) {
+  // Different worlds are never near each other. Big but finite, so tours and sorts stay well-behaved.
+  if (bodyOf(a) !== bodyOf(b)) return 1e6;
   const r = Math.PI / 180;
   const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
     Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
@@ -200,8 +216,14 @@ export function assignMetros(sites, curated) {
       const d = haversine(s.place, m);
       if (d <= m.radiusKm && d < bd) { best = m; bd = d; }
     }
+    if (!best && s.place.body) {
+      // Off Earth, the whole body is one metro: Mars/JezeroCrater/1042.
+      const id = s.place.body;
+      best = auto.find((m) => m.id === id);
+      if (!best) auto.push((best = { id, name: BODIES[id], path: camel(id), code: id.slice(0, 3).toUpperCase(), lat: s.place.lat, lon: s.place.lon, body: id, sites: [], auto: true }));
+    }
     if (!best) {
-      best = auto.find((m) => haversine(s.place, m) <= 60);
+      best = auto.find((m) => !m.body && haversine(s.place, m) <= 60);
       if (!best) {
         const name = s.place.name;
         best = { id: slugify(name), name, code: (name.match(/\b[A-Z]/g) || [name[0]]).join('').slice(0, 3).toUpperCase(), lat: s.place.lat, lon: s.place.lon, sites: [], auto: true };
@@ -390,11 +412,17 @@ export function assignSpots(sites, metroOf) {
 }
 
 // ---- eras --------------------------------------------------------------------------------
-export const eraStart = (era) => (/^\d/.test(era || '') ? Number(era.split('-')[0]) : null);
+export const eraStart = (era) => (/^\d/.test(era || '') ? yearOf(era.split('-')[0]) : null);
 export function eraLabel(era) {
   if (!era || era === 'present') return 'Present day';
   if (era === 'live') return 'Live';
-  return era.replace('-', '–');
+  // Small AD years get their AD ("AD 79"); big ones don't need it ("1448").
+  const [a, b] = era.split('-').map((t) => (/BC$/.test(t) ? t.replace(/BC$/, ' BC') : +t < 1000 ? `AD ${t}` : t));
+  // "300 BC–48 BC" reads better as "300–48 BC"; "27 BC–14" needs its AD to be clear.
+  if (b === undefined) return a;
+  if (a.endsWith(' BC') && b.endsWith(' BC')) return `${a.slice(0, -3)}–${b}`;
+  if (a.endsWith(' BC')) return `${a}–${b.startsWith('AD') ? b : `AD ${b}`}`;
+  return `${a}–${b}`;
 }
 const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 /** The directory bucket an era is filed under, with a sort key (live first, then newest to oldest). */
@@ -403,6 +431,11 @@ export function eraBucket(era, nowYear) {
   if (y === null) return era === 'live' ? { name: 'Live', order: 0 } : { name: 'Present Day', order: 1 };
   if (y > nowYear) return { name: 'The Future', order: 2 };
   if (y >= 1900) { const d = Math.floor(y / 10) * 10; return { name: `${d}s`, order: 10 + (3000 - d) }; }
-  const c = Math.floor((y - 1) / 100) + 1;
-  return { name: `${ordinal(c)} Century`, order: 5000 + (100 - c) };
+  if (y > 0) {
+    const c = Math.floor((y - 1) / 100) + 1;
+    return { name: `${ordinal(c)} Century`, order: 5000 + (100 - c) };
+  }
+  if (y < -1000) return { name: 'Before 1000 BC', order: 7000 };
+  const c = Math.floor((-y - 1) / 100) + 1;
+  return { name: `${ordinal(c)} Century BC`, order: 6000 + c };
 }

@@ -8,7 +8,7 @@
 // What we keep about people: nothing. No accounts, no emails, no IP addresses. An edit key
 // is 256 random bits shown once; only its SHA-256 is stored, in the station's own file.
 import {
-  validateSite, normalizeUrl, slugify, SCALES, ERA_RE, isPrivate, addressPrefix, nextStationNumber,
+  validateSite, normalizeUrl, slugify, SCALES, ERA_RE, BODIES, isPrivate, addressPrefix, nextStationNumber,
   stationNumber, ADDRESS_RE,
 } from '../../scripts/lib/model.mjs';
 import { randomKey, keyHash, sameString, sha256hex } from './crypto.mjs';
@@ -26,7 +26,7 @@ const SITE_RE = /^sites\/([a-z0-9-]+)\.json$/;
 const CLOSED_PATH = 'data/closed.json';
 const VERIFY_TTL = 60 * 60 * 1000;
 const LIMITS = { submit: [6, 3600e3], edit: [40, 3600e3], verify: [12, 3600e3], report: [6, 3600e3] };
-const FIELD_ORDER = ['$schema', 'url', 'title', 'description', 'place', 'rings', 'scale', 'era', 'tags', 'author',
+const FIELD_ORDER = ['$schema', 'url', 'title', 'description', 'place', 'fidelity', 'rings', 'scale', 'era', 'tags', 'author',
   'claimed', 'badge', 'source', 'image', 'address', 'added', 'editKey'];
 
 const today = (now) => now.toISOString().slice(0, 10);
@@ -158,13 +158,18 @@ export class Registry {
     try { url = normalizeUrl(s(input.url)); } catch (e) { errors.push(`Site URL: ${e.message}`); }
     const rings = [...new Set((Array.isArray(input.rings) ? input.rings : []).filter((r) => this.ringIds.includes(r)))];
     const priv = rings.some((r) => r === 'home');
-    const round = (n) => (priv ? Math.round(n * 100) / 100 : Math.round(n * 1000) / 1000);
+    const inspired = input.fidelity === 'inspired';
+    const body = BODIES[input.place?.body] ? input.place.body : '';
+    // Homes to ~1 km; inspired-by places to ~10 km (they stand for a region); everything else to ~100 m.
+    const places = inspired ? 10 : priv ? 100 : 1000;
+    const round = (n) => Math.round(n * places) / places;
     const lat = Number(input.place?.lat), lon = Number(input.place?.lon);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) errors.push('Coordinates: paste them as lat, lon, e.g. 44.885, -93.222');
     const tagsIn = Array.isArray(input.tags) ? input.tags : s(input.tags).split(/[,\n]+/);
     const tags = [...new Set(tagsIn.map((t) => slugify(t).slice(0, 24)).filter(Boolean))].slice(0, 8);
-    const era = s(input.era).toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/s$/, '') || 'present';
-    if (!ERA_RE.test(era)) errors.push('Era: write live, a year like 1980, or a range like 1975-1985 (or leave it blank)');
+    const era = s(input.era).toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/\.|ad/g, '')
+      .replace(/(\d)bce?/g, '$1BC').replace(/(\d)ce/g, '$1').replace(/(\d)s$/, '$1') || 'present';
+    if (!ERA_RE.test(era)) errors.push('Era: write live, a year like 1980 or 48 BC, or a range like 1975-1985 (or leave it blank)');
     if (!SCALES.includes(input.scale)) errors.push('Size: pick one from the list');
     const authorUrl = s(input.author?.url);
     if (errors.length) throw new UserError(errors);
@@ -173,7 +178,8 @@ export class Registry {
       url,
       title: s(input.title),
       description: s(input.description).replace(/\s+/g, ' '),
-      place: { name: s(input.place?.name), ...(region && { region }), ...(country && { country }), lat: round(lat), lon: round(lon) },
+      place: { name: s(input.place?.name), ...(region && { region }), ...(country && !body && { country }), lat: round(lat), lon: round(lon), ...(body && { body }) },
+      ...(inspired && { fidelity: 'inspired' }),
       rings,
       scale: input.scale,
       era,

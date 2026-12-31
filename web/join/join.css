@@ -96,3 +96,5 @@ body.page { overflow: auto; }
 }
 
 .station-form [hidden] { display: none !important; }
+.size-picks.two { grid-template-columns: 1fr 1fr; }
+.station-form select { height: 40px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); font: 500 15px var(--sans); }

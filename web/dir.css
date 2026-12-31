@@ -243,3 +243,4 @@ a.ride-hop:hover { background: rgba(255, 255, 255, 0.07); }
   .station-facts { grid-template-columns: 1fr; gap: 2px; }
   .station-facts dd { margin-bottom: 8px; }
 }
+.era.inspired { color: #3d5a80; background: #dde6f2; font-style: italic; }

@@ -183,3 +183,25 @@ test('a cold start with many sites reads one tarball', async () => {
   assert.equal(reg.sites().length, 41);
   assert.ok(calls <= 4, `expected ref + commit + tree + tarball, got ${calls} requests`);
 });
+
+test('inspired places, off-world places and BC eras', async () => {
+  const { reg, fake } = setup();
+  const a = await reg.call('submit', input({ url: 'https://example.org/retreat', title: 'Antarctic Retreat', fidelity: 'inspired',
+    place: { name: 'Antarctica', lat: -75.25123, lon: 0.07123 }, scale: 'building', era: '' }));
+  const retreat = JSON.parse(fake.fileAt('sites/antarctic-retreat.json'));
+  assert.equal(retreat.fidelity, 'inspired');
+  assert.deepEqual([retreat.place.lat, retreat.place.lon], [-75.3, 0.1]); // ~10 km
+  assert.match(a.address, /^Antarctica\/\w+\/\d+$/);
+
+  const m = await reg.call('submit', input({ url: 'https://example.org/jezero', title: 'Jezero Crater', rings: ['walking'],
+    place: { name: 'Jezero Crater', country: 'US', lat: 18.4447, lon: 77.4508, body: 'mars' }, scale: 'grounds' }));
+  const mars = JSON.parse(fake.fileAt('sites/jezero-crater.json'));
+  assert.equal(mars.place.body, 'mars');
+  assert.equal(mars.place.country, undefined); // countries are an Earth thing
+  assert.equal(m.address.split('/').slice(0, 2).join('/'), 'Mars/JezeroCrater');
+
+  await reg.call('submit', input({ url: 'https://example.org/alexandria', title: 'Library of Alexandria', era: '48 B.C.',
+    place: { name: 'Alexandria', country: 'EG', lat: 31.2089, lon: 29.9092 } }));
+  assert.equal(JSON.parse(fake.fileAt('sites/library-of-alexandria.json')).era, '48BC');
+  await assert.rejects(reg.call('submit', input({ url: 'https://example.org/backwards', title: 'Backwards', era: '48BC-300BC' })), /earlier to later/);
+});

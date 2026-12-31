@@ -44,7 +44,7 @@ const metros = assignMetros(sites, loadMetros()).map((m) => {
     m.lat = members.reduce((a, s) => a + s.place.lat, 0) / members.length;
     m.lon = members.reduce((a, s) => a + s.place.lon, 0) / members.length;
   }
-  return { id: m.id, name: m.name, code: m.code, path: metroPath(m), lat: m.lat, lon: m.lon, sites: m.sites, loop: null };
+  return { id: m.id, name: m.name, code: m.code, path: metroPath(m), lat: m.lat, lon: m.lon, ...(m.body && { body: m.body }), sites: m.sites, loop: null };
 });
 const metrosById = Object.fromEntries(metros.map((m) => [m.id, m]));
 const metroOf = {};
@@ -90,6 +90,7 @@ const outSites = sites.map((s) => {
     rings: s.rings,
     scale: s.scale || null,
     era: s.era || 'present',
+    ...(s.fidelity === 'inspired' && { fidelity: 'inspired' }),
     lines: loop ? [...s.rings, loop] : s.rings,
     tags: s.tags || [],
     author: s.author,

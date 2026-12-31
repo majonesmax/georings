@@ -1,6 +1,6 @@
 // Static directory pages: the front page, Regional and Topics trees, a page for every city,
 // neighborhood and station, line timetables, What's New and the search index.
-import { haversine, decamel, SCALES, eraLabel, eraBucket, eraStart } from './core.mjs';
+import { haversine, decamel, SCALES, eraLabel, eraBucket, eraStart, BODIES } from './core.mjs';
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -59,7 +59,9 @@ export function buildPages({ sites, metros, spots, rings, closed = [], dirCfg, c
   const historical = (s) => eraStart(s.era) !== null;
   // "Echo Park, 1980" for a past (or future) era; just the place for live and present day.
   const greeting = (s) => (historical(s) ? `${s.place.name}, ${eraLabel(s.era)}` : s.place.name);
-  const eraTag = (s) => (s.era === 'live' ? '<span class="era live">Live</span>' : historical(s) ? `<span class="era">${esc(eraLabel(s.era))}</span>` : '');
+  const placeLine = (s) => [s.place.name, s.place.region, s.place.country && countryName(s.place.country), s.place.body && BODIES[s.place.body]].filter(Boolean).join(', ');
+  const eraTag = (s) => (s.era === 'live' ? '<span class="era live">Live</span>' : historical(s) ? `<span class="era">${esc(eraLabel(s.era))}</span>` : '')
+    + (s.fidelity === 'inspired' ? '<span class="era inspired" title="Not a real spot: inspired by a real place">Inspired</span>' : '');
 
   // ---- the category tree ------------------------------------------------------------
   const nodes = [];
@@ -83,8 +85,9 @@ export function buildPages({ sites, metros, spots, rings, closed = [], dirCfg, c
     const members = m.sites.map((s) => S[s]);
     m.country = mode(members.map((s) => s.place.country).filter(Boolean)) || '';
     m.region = mode(members.filter((s) => s.place.country === m.country).map((s) => s.place.region).filter(Boolean)) || '';
-    let at = child(child(regional, continentOf(m.country)), countryName(m.country));
-    if (m.region && m.region !== m.name) at = child(at, m.region);
+    // Off Earth: Regional › Off-world › Mars, and the body is its own metro.
+    let at = m.body ? child(regional, 'Off-world', { order: 1, blurb: 'Real places that aren\'t on Earth: the Moon, Mars and beyond.' }) : child(child(regional, continentOf(m.country)), countryName(m.country));
+    if (!m.body && m.region && m.region !== m.name) at = child(at, m.region);
     m.node = node(m.name, `/${m.path}/`, at, { kind: 'metro', metro: m });
     addSites(m.node, m.sites);
     const hoods = new Map();
@@ -339,10 +342,10 @@ ${near.length ? `<section class="subcats"><h2>Nearby neighborhoods</h2>${cols(ne
     <h1>${esc(s.title)}</h1>
     <p class="station-desc">${esc(s.description)}</p>
     ${s.status === 'dormant' ? '<p class="warn">This site has looked offline lately, so the lines skip it until it comes back.</p>' : ''}
-    <p class="station-actions"><a class="pill solid" href="${esc(s.url)}">Visit the site ↗</a><a class="pill" href="/map/#${s.slug}">See it on the map</a></p>
+    <p class="station-actions"><a class="pill solid" href="${esc(s.url)}">Visit the site ↗</a>${s.place.body ? '' : `<a class="pill" href="/map/#${s.slug}">See it on the map</a>`}</p>
     <dl class="station-facts">
       <dt>Built by</dt><dd>${author}${s.claimed ? '' : ' <span class="unclaimed">listed by georings · <a href="/join/">is this yours?</a></span>'}</dd>
-      <dt>Place</dt><dd>${esc([s.place.name, s.place.region, s.place.country && countryName(s.place.country)].filter(Boolean).join(', '))}${s.rings.includes('home') ? ' <span class="unclaimed">· a home, shown at neighborhood level</span>' : ''}</dd>
+      <dt>Place</dt><dd>${s.fidelity === 'inspired' ? 'Inspired by ' : ''}${esc(placeLine(s))}${s.rings.includes('home') ? ' <span class="unclaimed">· a home, shown at neighborhood level</span>' : ''}${s.fidelity === 'inspired' ? ' <span class="unclaimed">· not a real spot, placed loosely</span>' : ''}</dd>
       ${s.scale ? `<dt>Size</dt><dd><a href="${bySize.href}${seg(SCALE_NAMES[s.scale])}/">${SCALE_ONE[s.scale]}</a></dd>` : ''}
       <dt>When</dt><dd><a href="${byEra.href}${seg(eraBucket(s.era, nowYear).name)}/">${esc(eraLabel(s.era))}</a>${s.era === 'live' ? ' <span class="unclaimed">· real-time data</span>' : ''}</dd>
       <dt>Opened</dt><dd>${fmtDate(s.added)}</dd>
