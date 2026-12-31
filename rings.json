@@ -31,6 +31,12 @@
       "blurb": "Streets, trails and neighborhoods at walking speed."
     },
     {
+      "id": "cycling",
+      "name": "Cycling",
+      "color": "#8c1d40",
+      "blurb": "Bike paths, city rides and long tours, at pedaling speed."
+    },
+    {
       "id": "maritime",
       "name": "Maritime",
       "color": "#0f9fa3",
