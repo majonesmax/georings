@@ -1,0 +1,7 @@
+{
+  "siteUrl": "https://georings.pirateradio.dev",
+  "domain": "georings.pirateradio.dev",
+  "repo": "majonesmax/georings",
+  "dormantAfterFailures": 3,
+  "turnstileSiteKey": "0x4AAAAAAHKZAntByYvnp0aD"
+}

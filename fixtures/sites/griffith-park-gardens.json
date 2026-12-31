@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/griffith-park-gardens",
+  "title": "Griffith Park Gardens",
+  "description": "Every bench, tree and fountain, hand-placed.",
+  "place": {
+    "name": "Griffith Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.139,
+    "lon": -118.299
+  },
+  "rings": [
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "picnic",
+    "fountains"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-03"
+}

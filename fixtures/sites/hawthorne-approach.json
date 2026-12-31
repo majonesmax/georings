@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/hawthorne-approach",
+  "title": "Hawthorne Approach",
+  "description": "Walk around 1962, from the storefronts to the cars.",
+  "place": {
+    "name": "Hawthorne",
+    "region": "California",
+    "country": "US",
+    "lat": 33.919,
+    "lon": -118.357
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "1962",
+  "tags": [
+    "gaussian-splats",
+    "night"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-01"
+}

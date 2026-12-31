@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/elysian-park-1968",
+  "title": "Elysian Park, 1968",
+  "description": "The whole park as a little diorama, with the ducks.",
+  "place": {
+    "name": "Elysian Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.08,
+    "lon": -118.235
+  },
+  "rings": [
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "1968-1974",
+  "tags": [
+    "threejs",
+    "fountains"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-17"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/silver-lake-at-dawn",
+  "title": "Silver Lake at Dawn",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Silver Lake",
+    "region": "California",
+    "country": "US",
+    "lat": 34.089,
+    "lon": -118.268
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "stairs",
+    "history"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-19"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/the-king-s-cross-local",
+  "title": "The King's Cross Local",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "King's Cross",
+    "region": "England",
+    "country": "GB",
+    "lat": 51.527,
+    "lon": -0.119
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "freight"
+  ],
+  "author": {
+    "name": "Noor H."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-19"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/tivoli-gardens-midway",
+  "title": "Tivoli Gardens Midway",
+  "description": "My hometown as I remember it in 1968.",
+  "place": {
+    "name": "Tivoli Gardens",
+    "region": "Capital Region",
+    "country": "DK",
+    "lat": 55.678,
+    "lon": 12.568
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "1968",
+  "tags": [
+    "maplibre",
+    "pier"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-29"
+}

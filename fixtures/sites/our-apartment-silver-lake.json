@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/our-apartment-silver-lake",
+  "title": "Our Apartment, Silver Lake",
+  "description": "Our first apartment, every shelf and plant.",
+  "place": {
+    "name": "Silver Lake",
+    "region": "California",
+    "country": "US",
+    "lat": 34.09,
+    "lon": -118.27
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "memory",
+    "kitchen"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-16"
+}

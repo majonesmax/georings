@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npx wrangler dev`. Points the Worker at the fake GitHub
+# (node scripts/dev/fake-github.mjs) and turns the Turnstile check off.
+GITHUB_API=http://127.0.0.1:4322
+GITHUB_TOKEN=dev
+TURNSTILE_SECRET=disabled
+SITE_URL=http://localhost:4321
+ALLOWED_ORIGINS=http://localhost:4321

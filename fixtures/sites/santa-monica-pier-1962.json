@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/santa-monica-pier-1962",
+  "title": "Santa Monica Pier, 1962",
+  "description": "The midway at night, with every light on.",
+  "place": {
+    "name": "Santa Monica Pier",
+    "region": "California",
+    "country": "US",
+    "lat": 34.007,
+    "lon": -118.502
+  },
+  "rings": [
+    "attractions",
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "1962",
+  "tags": [
+    "babylonjs",
+    "fireworks"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-20"
+}

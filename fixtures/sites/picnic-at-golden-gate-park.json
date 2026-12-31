@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/picnic-at-golden-gate-park",
+  "title": "Picnic at Golden Gate Park",
+  "description": "The whole park as a little diorama, with the ducks.",
+  "place": {
+    "name": "Golden Gate Park",
+    "region": "California",
+    "country": "US",
+    "lat": 37.775,
+    "lon": -122.489
+  },
+  "rings": [
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "gardens",
+    "fountains"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-22"
+}

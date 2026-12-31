@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/final-over-sfo",
+  "title": "Final over SFO",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "SFO",
+    "region": "California",
+    "country": "US",
+    "lat": 37.615,
+    "lon": -122.382
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "spotting",
+    "night"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-14"
+}

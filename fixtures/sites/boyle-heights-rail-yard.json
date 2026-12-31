@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/boyle-heights-rail-yard",
+  "title": "Boyle Heights Rail Yard",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Boyle Heights",
+    "region": "California",
+    "country": "US",
+    "lat": 34.036,
+    "lon": -118.201
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "model-railway"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-12"
+}

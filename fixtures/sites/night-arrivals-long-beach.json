@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/night-arrivals-long-beach",
+  "title": "Night Arrivals: Long Beach",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "Long Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.765,
+    "lon": -118.195
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "adsb"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-08"
+}

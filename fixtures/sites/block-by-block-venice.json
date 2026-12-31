@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/block-by-block-venice",
+  "title": "Block by Block: Venice",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Venice",
+    "region": "California",
+    "country": "US",
+    "lat": 33.991,
+    "lon": -118.464
+  },
+  "rings": [
+    "city",
+    "walking"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "diorama",
+    "city-builder"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-20"
+}

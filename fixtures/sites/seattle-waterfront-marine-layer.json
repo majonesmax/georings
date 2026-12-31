@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/seattle-waterfront-marine-layer",
+  "title": "Seattle Waterfront Marine Layer",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Seattle Waterfront",
+    "region": "Washington",
+    "country": "US",
+    "lat": 47.609,
+    "lon": -122.339
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "ais"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-16"
+}

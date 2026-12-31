@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/cruising-beverly-hills",
+  "title": "Cruising Beverly Hills",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Beverly Hills",
+    "region": "California",
+    "country": "US",
+    "lat": 34.078,
+    "lon": -118.399
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "traffic"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-04"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/tiny-shinjuku",
+  "title": "Tiny Shinjuku",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Shinjuku",
+    "region": "Tokyo",
+    "country": "JP",
+    "lat": 35.688,
+    "lon": 139.698
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "toy"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-17"
+}

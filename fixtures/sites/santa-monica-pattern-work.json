@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/santa-monica-pattern-work",
+  "title": "Santa Monica Pattern Work",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "Santa Monica",
+    "region": "California",
+    "country": "US",
+    "lat": 34.016,
+    "lon": -118.493
+  },
+  "rings": [
+    "aviation",
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "spotting",
+    "airport-model"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-13"
+}

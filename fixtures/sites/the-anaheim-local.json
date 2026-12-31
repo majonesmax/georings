@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/the-anaheim-local",
+  "title": "The Anaheim Local",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Anaheim",
+    "region": "California",
+    "country": "US",
+    "lat": 33.84,
+    "lon": -117.909
+  },
+  "rings": [
+    "rail",
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "signals",
+    "live-trains"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-02"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/bedroom-window-minneapolis",
+  "title": "Bedroom Window, Minneapolis",
+  "description": "Our first apartment, every shelf and plant.",
+  "place": {
+    "name": "Minneapolis",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.98,
+    "lon": -93.27
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "memory",
+    "kitchen"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-19"
+}

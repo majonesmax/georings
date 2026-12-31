@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/brooklyn-bus-pulse",
+  "title": "Brooklyn Bus Pulse",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "Brooklyn",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.673,
+    "lon": -73.942
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "1991-2000",
+  "tags": [
+    "babylonjs",
+    "live-data"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-30"
+}

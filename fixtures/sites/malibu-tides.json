@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/malibu-tides",
+  "title": "Malibu Tides",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "Malibu",
+    "region": "California",
+    "country": "US",
+    "lat": 34.027,
+    "lon": -118.774
+  },
+  "rings": [
+    "maritime",
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "ais",
+    "ferries"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-16"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/block-by-block-san-jose",
+  "title": "Block by Block: San Jose",
+  "description": "A whole neighborhood as a toy you can poke.",
+  "place": {
+    "name": "San Jose",
+    "region": "California",
+    "country": "US",
+    "lat": 37.334,
+    "lon": -121.885
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "toy"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-16"
+}

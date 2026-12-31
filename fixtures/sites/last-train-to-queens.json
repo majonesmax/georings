@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/last-train-to-queens",
+  "title": "Last Train to Queens",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "Queens",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.728,
+    "lon": -73.797
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-16"
+}

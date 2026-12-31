@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/final-over-tempelhof",
+  "title": "Final over Tempelhof",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "Tempelhof",
+    "region": "Berlin",
+    "country": "DE",
+    "lat": 52.477,
+    "lon": 13.398
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "helicopters"
+  ],
+  "author": {
+    "name": "Rafa G."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-29"
+}

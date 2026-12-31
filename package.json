@@ -1,0 +1,23 @@
+{
+  "name": "georings",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "links": "node scripts/check-links.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
+    "demo": "node scripts/demo-sites.mjs && node scripts/build.mjs --demo && node scripts/serve.mjs",
+    "dev:github": "node scripts/dev/fake-github.mjs",
+    "dev:api": "cd worker && wrangler dev --port 8787",
+    "dev:site": "API_URL=http://127.0.0.1:8787 node scripts/serve.mjs",
+    "test": "node --test worker/test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

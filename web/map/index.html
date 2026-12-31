@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>georings: a webring for the places people build</title>
+<meta name="description" content="A transit map of the little worlds people build about the places they live. Pick a line, ride it stop to stop.">
+<meta property="og:title" content="georings">
+<meta property="og:description" content="A transit map of the places people build. Pick a line and ride it.">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css">
+<!--DATA-->
+</head>
+<body>
+<svg id="map" role="application" aria-label="Transit map of georings sites"></svg>
+
+<header class="masthead">
+  <a class="brand" href="/" aria-label="georings home">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="20" cy="6" r="5.5" fill="#fff" stroke="currentColor" stroke-width="3.5"/></svg>
+    <span>georings</span>
+  </a>
+  <nav class="crumbs" aria-label="Map level"></nav>
+  <div class="mast-actions">
+    <a class="pill" href="/">Directory</a><a class="pill" href="/search/" aria-label="Search">Search</a>
+    <a class="pill solid" href="/join/">Open a station</a>
+  </div>
+</header>
+
+<aside class="legend" aria-label="Lines">
+  <h2>Lines</h2>
+  <ul id="legend"></ul>
+  <p class="legend-hint">Pick a line, then ride it with <kbd>←</kbd> <kbd>→</kbd></p>
+</aside>
+
+<div id="demo" class="demo" hidden>Demo map · sample places, not real sites</div>
+
+<article id="postcard" class="postcard" hidden aria-live="polite">
+  <button class="pc-close" type="button" aria-label="Close">×</button>
+  <a class="pc-front" target="_blank" rel="noopener" tabindex="-1">
+    <img alt="" loading="lazy">
+    <div class="pc-greet"><small>Greetings from</small><strong></strong></div>
+  </a>
+  <svg class="pc-stamp" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="stamp-arc" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs>
+    <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text font-size="10.5" letter-spacing="2.2"><textPath href="#stamp-arc" class="stamp-ring"></textPath></text>
+    <text x="60" y="58" text-anchor="middle" class="stamp-num"></text>
+    <text x="60" y="74" text-anchor="middle" class="stamp-date"></text>
+  </svg>
+  <div class="pc-back">
+    <ul class="pc-lines"></ul>
+    <h2 class="pc-title"></h2>
+    <p class="pc-place"></p>
+    <p class="pc-desc"></p>
+    <div class="pc-here" hidden><h3></h3><ul></ul></div>
+    <footer>
+      <span class="pc-by"></span>
+      <a class="pc-station">Station page</a>
+      <a class="pc-visit" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</article>
+
+<nav id="sign" class="sign" aria-label="Ride the line">
+  <button class="sign-hop prev" data-hop="prev" type="button"><span class="dir">◀ Previous</span><span class="stop"></span></button>
+  <div class="sign-line"><i></i><span></span></div>
+  <button class="sign-hop next" data-hop="next" type="button"><span class="dir">Next stop ▶</span><span class="stop"></span></button>
+</nav>
+
+<div class="zoom" role="group" aria-label="Zoom">
+  <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+  <button type="button" data-zoom="fit" aria-label="Fit map">⤢</button>
+</div>
+
+
+<script type="module" src="/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/ships-off-palos-verdes",
+  "title": "Ships off Palos Verdes",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "Palos Verdes",
+    "region": "California",
+    "country": "US",
+    "lat": 33.747,
+    "lon": -118.388
+  },
+  "rings": [
+    "maritime",
+    "walking"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "harbor"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-04"
+}

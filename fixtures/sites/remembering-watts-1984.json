@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/remembering-watts-1984",
+  "title": "Remembering Watts (1984)",
+  "description": "My hometown as I remember it in 1984.",
+  "place": {
+    "name": "Watts",
+    "region": "California",
+    "country": "US",
+    "lat": 33.946,
+    "lon": -118.241
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "1984",
+  "tags": [
+    "webgpu",
+    "gtfs",
+    "subway"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-12"
+}

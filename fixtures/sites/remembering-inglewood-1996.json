@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/remembering-inglewood-1996",
+  "title": "Remembering Inglewood (1996)",
+  "description": "Walk around 1996, from the storefronts to the cars.",
+  "place": {
+    "name": "Inglewood",
+    "region": "California",
+    "country": "US",
+    "lat": 33.967,
+    "lon": -118.351
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "1996",
+  "tags": [
+    "babylonjs",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-09"
+}

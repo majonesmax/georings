@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/hoboken-junction",
+  "title": "Hoboken Junction",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "Hoboken",
+    "region": "New Jersey",
+    "country": "US",
+    "lat": 40.739,
+    "lon": -74.025
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "signals"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-21"
+}

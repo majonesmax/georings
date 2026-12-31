@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/venice-at-dawn",
+  "title": "Venice at Dawn",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Venice",
+    "region": "California",
+    "country": "US",
+    "lat": 33.983,
+    "lon": -118.475
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "stairs"
+  ],
+  "author": {
+    "name": "Noor H."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-12"
+}

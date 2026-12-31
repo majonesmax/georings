@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/final-over-el-segundo",
+  "title": "Final over El Segundo",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "El Segundo",
+    "region": "California",
+    "country": "US",
+    "lat": 33.921,
+    "lon": -118.418
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "spotting"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-09"
+}

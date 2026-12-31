@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/coaster-ride-anaheim-resort",
+  "title": "Coaster Ride: Anaheim Resort",
+  "description": "The midway at night, with every light on.",
+  "place": {
+    "name": "Anaheim Resort",
+    "region": "California",
+    "country": "US",
+    "lat": 33.811,
+    "lon": -117.916
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "roller-coasters"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-04"
+}

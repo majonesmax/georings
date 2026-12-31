@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/alhambra-at-rush-hour",
+  "title": "Alhambra at Rush Hour",
+  "description": "A lo-fi drive with the windows down.",
+  "place": {
+    "name": "Alhambra",
+    "region": "California",
+    "country": "US",
+    "lat": 34.1,
+    "lon": -118.129
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "freeways"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-19"
+}

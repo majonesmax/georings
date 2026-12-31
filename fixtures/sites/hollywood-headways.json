@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/hollywood-headways",
+  "title": "Hollywood Headways",
+  "description": "Watch the whole network breathe through a day.",
+  "place": {
+    "name": "Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.089,
+    "lon": -118.323
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "gtfs",
+    "subway"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-08"
+}

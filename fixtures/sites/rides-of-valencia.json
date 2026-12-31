@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/rides-of-valencia",
+  "title": "Rides of Valencia",
+  "description": "Ride the coaster, first person, in the browser.",
+  "place": {
+    "name": "Valencia",
+    "region": "California",
+    "country": "US",
+    "lat": 34.428,
+    "lon": -118.603
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "zoo"
+  ],
+  "author": {
+    "name": "Rafa G."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-07"
+}

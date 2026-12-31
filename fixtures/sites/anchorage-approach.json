@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/anchorage-approach",
+  "title": "Anchorage Approach",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "Anchorage",
+    "region": "Alaska",
+    "country": "US",
+    "lat": 61.214,
+    "lon": -149.902
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "atc-audio"
+  ],
+  "author": {
+    "name": "Rafa G."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-25"
+}

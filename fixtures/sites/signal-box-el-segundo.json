@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/signal-box-el-segundo",
+  "title": "Signal Box El Segundo",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "El Segundo",
+    "region": "California",
+    "country": "US",
+    "lat": 33.914,
+    "lon": -118.413
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "night",
+    "signals"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-05"
+}

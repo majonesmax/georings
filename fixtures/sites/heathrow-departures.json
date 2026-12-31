@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/heathrow-departures",
+  "title": "Heathrow Departures",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Heathrow",
+    "region": "England",
+    "country": "GB",
+    "lat": 51.471,
+    "lon": -0.453
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "airport-model",
+    "helicopters"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-19"
+}

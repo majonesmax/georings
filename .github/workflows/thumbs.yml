@@ -1,0 +1,35 @@
+name: Thumbnails
+on:
+  push:
+    branches: [main]
+    paths: ["sites/**"]
+  schedule: [{ cron: "41 10 1 * *" }]   # monthly full refresh
+  workflow_dispatch:
+    inputs:
+      slugs: { description: "Space-separated slugs (blank = missing only)", required: false }
+permissions:
+  contents: write
+  actions: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Capture
+        env:
+          SLUGS: ${{ inputs.slugs }}
+          FULL: ${{ github.event_name == 'schedule' && '--all' || '' }}
+        run: node scripts/thumbs.mjs $FULL $SLUGS
+      - name: Commit and redeploy if changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add thumbs
+          git diff --cached --quiet && exit 0
+          git config user.name "georings-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Thumbnails $(date -u +%F)"
+          git pull --rebase --autostash && git push
+          gh workflow run deploy.yml

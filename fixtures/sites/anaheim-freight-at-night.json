@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/anaheim-freight-at-night",
+  "title": "Anaheim Freight at Night",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "Anaheim",
+    "region": "California",
+    "country": "US",
+    "lat": 33.834,
+    "lon": -117.917
+  },
+  "rings": [
+    "rail",
+    "city"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "live-trains"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-19"
+}

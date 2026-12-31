@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/thames-harbor-watch",
+  "title": "Thames Harbor Watch",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "Thames",
+    "region": "England",
+    "country": "GB",
+    "lat": 51.509,
+    "lon": -0.124
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "ais"
+  ],
+  "author": {
+    "name": "Mei Chen"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-04"
+}

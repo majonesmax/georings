@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/the-san-pedro-local",
+  "title": "The San Pedro Local",
+  "description": "Every freight move, live, with the horns.",
+  "place": {
+    "name": "San Pedro",
+    "region": "California",
+    "country": "US",
+    "lat": 33.736,
+    "lon": -118.298
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "model-railway"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-22"
+}

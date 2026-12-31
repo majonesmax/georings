@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/trails-of-minnehaha-falls",
+  "title": "Trails of Minnehaha Falls",
+  "description": "Every bench, tree and fountain, hand-placed.",
+  "place": {
+    "name": "Minnehaha Falls",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.913,
+    "lon": -93.209
+  },
+  "rings": [
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "gardens",
+    "trails"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-15"
+}

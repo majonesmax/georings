@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/glendale-at-rush-hour",
+  "title": "Glendale at Rush Hour",
+  "description": "A cozy little sim of the worst intersection in town.",
+  "place": {
+    "name": "Glendale",
+    "region": "California",
+    "country": "US",
+    "lat": 34.142,
+    "lon": -118.255
+  },
+  "rings": [
+    "driving",
+    "rail"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "traffic"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-29"
+}

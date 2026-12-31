@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/parking-torrance",
+  "title": "Parking Torrance",
+  "description": "A cozy little sim of the worst intersection in town.",
+  "place": {
+    "name": "Torrance",
+    "region": "California",
+    "country": "US",
+    "lat": 33.835,
+    "lon": -118.336
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "night-drive"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-11"
+}

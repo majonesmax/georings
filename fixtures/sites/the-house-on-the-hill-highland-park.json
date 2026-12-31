@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/the-house-on-the-hill-highland-park",
+  "title": "The House on the Hill, Highland Park",
+  "description": "A cozy walkthrough of the house, rain on the windows.",
+  "place": {
+    "name": "Highland Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.11,
+    "lon": -118.19
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "kitchen"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-25"
+}

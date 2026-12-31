@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/mission-district-dollhouse",
+  "title": "Mission District Dollhouse",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Mission District",
+    "region": "California",
+    "country": "US",
+    "lat": 37.757,
+    "lon": -122.415
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "history"
+  ],
+  "author": {
+    "name": "Jules W."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-13"
+}

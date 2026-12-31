@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/el-segundo-approach",
+  "title": "El Segundo Approach",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "El Segundo",
+    "region": "California",
+    "country": "US",
+    "lat": 33.914,
+    "lon": -118.42
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "spotting"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-25"
+}

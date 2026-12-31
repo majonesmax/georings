@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/sepulveda-basin-approach",
+  "title": "Sepulveda Basin Approach",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "Sepulveda Basin",
+    "region": "California",
+    "country": "US",
+    "lat": 34.172,
+    "lon": -118.49
+  },
+  "rings": [
+    "aviation",
+    "walking"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "helicopters",
+    "spotting"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-01"
+}

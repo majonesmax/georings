@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/tiny-venice",
+  "title": "Tiny Venice",
+  "description": "Rebuilt from old photos and maps of 1996.",
+  "place": {
+    "name": "Venice",
+    "region": "California",
+    "country": "US",
+    "lat": 33.99,
+    "lon": -118.47
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "neighborhood",
+  "era": "1996",
+  "tags": [
+    "babylonjs",
+    "diorama",
+    "city-builder"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-20"
+}

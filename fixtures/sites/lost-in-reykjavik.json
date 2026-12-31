@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/lost-in-reykjavik",
+  "title": "Lost in Reykjavík",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Reykjavík",
+    "region": "Capital Region",
+    "country": "IS",
+    "lat": 64.145,
+    "lon": -21.939
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "stairs",
+    "history"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-21"
+}

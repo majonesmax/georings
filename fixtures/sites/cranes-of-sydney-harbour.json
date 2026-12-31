@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/cranes-of-sydney-harbour",
+  "title": "Cranes of Sydney Harbour",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "Sydney Harbour",
+    "region": "New South Wales",
+    "country": "AU",
+    "lat": -33.86,
+    "lon": 151.211
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "harbor"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-25"
+}

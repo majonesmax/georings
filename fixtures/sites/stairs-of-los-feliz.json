@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/stairs-of-los-feliz",
+  "title": "Stairs of Los Feliz",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Los Feliz",
+    "region": "California",
+    "country": "US",
+    "lat": 34.106,
+    "lon": -118.288
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "stairs"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-22"
+}

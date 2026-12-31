@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/every-stop-in-pasadena",
+  "title": "Every Stop in Pasadena",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Pasadena",
+    "region": "California",
+    "country": "US",
+    "lat": 34.143,
+    "lon": -118.139
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "1925",
+  "tags": [
+    "threejs",
+    "buses"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-01"
+}

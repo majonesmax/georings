@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/night-arrivals-boeing-field",
+  "title": "Night Arrivals: Boeing Field",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "Boeing Field",
+    "region": "Washington",
+    "country": "US",
+    "lat": 47.528,
+    "lon": -122.305
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "spotting"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-04"
+}

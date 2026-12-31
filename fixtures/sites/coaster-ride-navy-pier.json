@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/coaster-ride-navy-pier",
+  "title": "Coaster Ride: Navy Pier",
+  "description": "Rebuilt from old photos and maps of 1962.",
+  "place": {
+    "name": "Navy Pier",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.892,
+    "lon": -87.603
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "1962-1970",
+  "tags": [
+    "threejs",
+    "fireworks",
+    "pier"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-13"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/night-arrivals-inglewood",
+  "title": "Night Arrivals: Inglewood",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Inglewood",
+    "region": "California",
+    "country": "US",
+    "lat": 33.966,
+    "lon": -118.351
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "spotting"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-10"
+}

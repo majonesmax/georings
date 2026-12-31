@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/last-train-to-hollywood",
+  "title": "Last Train to Hollywood",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.091,
+    "lon": -118.331
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Rafa G."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-30"
+}

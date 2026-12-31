@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/rotors-over-jfk",
+  "title": "Rotors over JFK",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "JFK",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.638,
+    "lon": -73.775
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "night"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-26"
+}

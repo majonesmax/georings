@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/long-beach-harbor-watch",
+  "title": "Long Beach Harbor Watch",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Long Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.775,
+    "lon": -118.195
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "ais"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-05"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/cranes-of-manhattan-beach",
+  "title": "Cranes of Manhattan Beach",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Manhattan Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.883,
+    "lon": -118.416
+  },
+  "rings": [
+    "maritime",
+    "walking"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "ferries"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-12"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/mulholland-drive-summer-of-1962",
+  "title": "Mulholland Drive, Summer of 1962",
+  "description": "The way it looked in 1962, before everything changed.",
+  "place": {
+    "name": "Mulholland Drive",
+    "region": "California",
+    "country": "US",
+    "lat": 34.127,
+    "lon": -118.43
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "1962",
+  "tags": [
+    "maplibre",
+    "traffic",
+    "freeways"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-03"
+}

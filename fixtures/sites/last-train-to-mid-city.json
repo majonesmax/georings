@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/last-train-to-mid-city",
+  "title": "Last Train to Mid-City",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Mid-City",
+    "region": "California",
+    "country": "US",
+    "lat": 34.052,
+    "lon": -118.341
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "gtfs",
+    "subway"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-16"
+}

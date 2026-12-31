@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/lake-minnetonka-at-dawn",
+  "title": "Lake Minnetonka at Dawn",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Lake Minnetonka",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.93,
+    "lon": -93.548
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-17"
+}

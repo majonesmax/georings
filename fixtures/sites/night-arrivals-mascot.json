@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/night-arrivals-mascot",
+  "title": "Night Arrivals: Mascot",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "Mascot",
+    "region": "New South Wales",
+    "country": "AU",
+    "lat": -33.941,
+    "lon": 151.176
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "adsb"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-09"
+}

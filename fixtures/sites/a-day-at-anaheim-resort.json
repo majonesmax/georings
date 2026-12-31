@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/a-day-at-anaheim-resort",
+  "title": "A Day at Anaheim Resort",
+  "description": "A day at the park, from the gates to the fireworks.",
+  "place": {
+    "name": "Anaheim Resort",
+    "region": "California",
+    "country": "US",
+    "lat": 33.807,
+    "lon": -117.921
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "roller-coasters"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-02"
+}

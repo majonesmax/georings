@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/rotors-over-sfo",
+  "title": "Rotors over SFO",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "SFO",
+    "region": "California",
+    "country": "US",
+    "lat": 37.619,
+    "lon": -122.381
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "spotting",
+    "helicopters"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-19"
+}

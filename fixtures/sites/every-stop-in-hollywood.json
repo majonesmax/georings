@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/every-stop-in-hollywood",
+  "title": "Every Stop in Hollywood",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.095,
+    "lon": -118.324
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "subway",
+    "buses"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-02"
+}

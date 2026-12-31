@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/yamanote-junction",
+  "title": "Yamanote Junction",
+  "description": "Every freight move, live, with the horns.",
+  "place": {
+    "name": "Yamanote",
+    "region": "Tokyo",
+    "country": "JP",
+    "lat": 35.679,
+    "lon": 139.768
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "night",
+    "freight"
+  ],
+  "author": {
+    "name": "Noor H."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-05"
+}

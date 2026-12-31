@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/block-by-block-roma-norte",
+  "title": "Block by Block: Roma Norte",
+  "description": "A whole neighborhood as a toy you can poke.",
+  "place": {
+    "name": "Roma Norte",
+    "region": "CDMX",
+    "country": "MX",
+    "lat": 19.415,
+    "lon": -99.166
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "toy",
+    "city-builder"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-01"
+}

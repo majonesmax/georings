@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/marina-del-rey-tides",
+  "title": "Marina del Rey Tides",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Marina del Rey",
+    "region": "California",
+    "country": "US",
+    "lat": 33.982,
+    "lon": -118.453
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "harbor",
+    "ais"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-19"
+}

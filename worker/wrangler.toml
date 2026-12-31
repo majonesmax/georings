@@ -1,0 +1,29 @@
+# georings API. Local: `npx wrangler dev` (uses .dev.vars). Deploy: `npx wrangler deploy`.
+# Secrets for production (never in this file):
+#   npx wrangler secret put GITHUB_TOKEN       fine-grained token: this repo only, Contents + Pull requests + Issues read/write
+#   npx wrangler secret put TURNSTILE_SECRET
+name = "georings-api"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+# The Worker owns the hostname: /api/* is the registry, everything else is proxied from GitHub Pages.
+workers_dev = false
+routes = [{ pattern = "georings.pirateradio.dev/*", zone_name = "pirateradio.dev" }]
+
+[vars]
+SITE_URL = "https://georings.pirateradio.dev"
+GITHUB_API = "https://api.github.com"
+GITHUB_REPO = "majonesmax/georings"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGINS = "https://georings.pirateradio.dev"
+PAGES_ORIGIN = "https://majonesmax.github.io/georings"
+# Preview hostname: keep it out of search engines until there is a real domain.
+NOINDEX = "true"
+
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "Registry"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Registry"]

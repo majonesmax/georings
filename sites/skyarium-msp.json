@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://msp.skyarium.app",
+  "title": "Skyarium – MSP",
+  "description": "Put your mind on airplane mode. Watch MSP's real traffic from Cargo Road or the Blue Concourse.",
+  "place": {
+    "name": "Minneapolis–St. Paul",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.8848,
+    "lon": -93.2223
+  },
+  "rings": ["aviation"],
+  "scale": "city",
+  "era": "live",
+  "tags": ["threejs", "live-data", "ambient"],
+  "author": { "name": "Skyarium" },
+  "claimed": true,
+  "badge": false,
+  "source": "seed",
+  "address": "TwinCities/FortSnelling/1002",
+  "added": "2026-12-27"
+}

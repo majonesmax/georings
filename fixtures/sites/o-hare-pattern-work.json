@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/o-hare-pattern-work",
+  "title": "O'Hare Pattern Work",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "O'Hare",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.97,
+    "lon": -87.911
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "adsb"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-22"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/remembering-honolulu-2004",
+  "title": "Remembering Honolulu (2004)",
+  "description": "The tide, the fog and the boats, live.",
+  "place": {
+    "name": "Honolulu",
+    "region": "Hawaii",
+    "country": "US",
+    "lat": 21.301,
+    "lon": -157.854
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "2004",
+  "tags": [
+    "babylonjs",
+    "harbor"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-19"
+}

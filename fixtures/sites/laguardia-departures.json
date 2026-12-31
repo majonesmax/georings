@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/laguardia-departures",
+  "title": "LaGuardia Departures",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "LaGuardia",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.774,
+    "lon": -73.872
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "night",
+    "airport-model"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-31"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/twin-peaks-at-dawn",
+  "title": "Twin Peaks at Dawn",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Twin Peaks",
+    "region": "California",
+    "country": "US",
+    "lat": 37.752,
+    "lon": -122.451
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "history",
+    "first-person"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-30"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/koreatown-dollhouse",
+  "title": "Koreatown Dollhouse",
+  "description": "A love letter to the block, one building at a time.",
+  "place": {
+    "name": "Koreatown",
+    "region": "California",
+    "country": "US",
+    "lat": 34.057,
+    "lon": -118.3
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "diorama",
+    "toy"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-04"
+}

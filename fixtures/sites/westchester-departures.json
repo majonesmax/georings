@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/westchester-departures",
+  "title": "Westchester Departures",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Westchester",
+    "region": "California",
+    "country": "US",
+    "lat": 33.954,
+    "lon": -118.424
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "atc-audio",
+    "adsb"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-18"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/a-walk-in-brooklyn",
+  "title": "A Walk in Brooklyn",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Brooklyn",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.684,
+    "lon": -73.942
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-01"
+}

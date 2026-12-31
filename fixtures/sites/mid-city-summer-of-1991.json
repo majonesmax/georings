@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/mid-city-summer-of-1991",
+  "title": "Mid-City, Summer of 1991",
+  "description": "Walk around 1991, from the storefronts to the cars.",
+  "place": {
+    "name": "Mid-City",
+    "region": "California",
+    "country": "US",
+    "lat": 34.05,
+    "lon": -118.34
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "1991",
+  "tags": [
+    "maplibre",
+    "freeways"
+  ],
+  "author": {
+    "name": "Noor H."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-23"
+}

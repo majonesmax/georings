@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/duluth-harbor-watch",
+  "title": "Duluth Harbor Watch",
+  "description": "The tide, the fog and the boats, live.",
+  "place": {
+    "name": "Duluth",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 46.786,
+    "lon": -92.096
+  },
+  "rings": [
+    "maritime",
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "harbor"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-20"
+}

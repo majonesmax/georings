@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/rotors-over-downey",
+  "title": "Rotors over Downey",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Downey",
+    "region": "California",
+    "country": "US",
+    "lat": 33.946,
+    "lon": -118.133
+  },
+  "rings": [
+    "aviation",
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "airport-model",
+    "helicopters"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-04"
+}

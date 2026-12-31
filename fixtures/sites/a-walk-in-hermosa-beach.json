@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/a-walk-in-hermosa-beach",
+  "title": "A Walk in Hermosa Beach",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Hermosa Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.858,
+    "lon": -118.395
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-10"
+}

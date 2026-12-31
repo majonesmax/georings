@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/stairs-of-mount-wilson",
+  "title": "Stairs of Mount Wilson",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Mount Wilson",
+    "region": "California",
+    "country": "US",
+    "lat": 34.23,
+    "lon": -118.059
+  },
+  "rings": [
+    "walking",
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-05"
+}

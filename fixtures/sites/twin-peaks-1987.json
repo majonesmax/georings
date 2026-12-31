@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/twin-peaks-1987",
+  "title": "Twin Peaks, 1987",
+  "description": "Rebuilt from old photos and maps of 1987.",
+  "place": {
+    "name": "Twin Peaks",
+    "region": "California",
+    "country": "US",
+    "lat": 37.754,
+    "lon": -122.446
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "1987",
+  "tags": [
+    "threejs",
+    "history"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-27"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/oakland-marine-layer",
+  "title": "Oakland Marine Layer",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "Oakland",
+    "region": "California",
+    "country": "US",
+    "lat": 37.806,
+    "lon": -122.267
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "ais"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-10"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/north-hollywood-bus-pulse",
+  "title": "North Hollywood Bus Pulse",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "North Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.191,
+    "lon": -118.386
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "gtfs",
+    "live-data"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-13"
+}

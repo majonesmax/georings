@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/rides-of-anaheim-resort",
+  "title": "Rides of Anaheim Resort",
+  "description": "A day at the park, from the gates to the fireworks.",
+  "place": {
+    "name": "Anaheim Resort",
+    "region": "California",
+    "country": "US",
+    "lat": 33.814,
+    "lon": -117.914
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "grounds",
+  "era": "2004",
+  "tags": [
+    "threejs",
+    "carousel",
+    "fireworks"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-12"
+}

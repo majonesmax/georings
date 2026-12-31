@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/queens-transit-clock",
+  "title": "Queens Transit Clock",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Queens",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.73,
+    "lon": -73.795
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "subway"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-25"
+}

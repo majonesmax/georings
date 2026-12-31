@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/lake-shore-drive-at-rush-hour",
+  "title": "Lake Shore Drive at Rush Hour",
+  "description": "A lo-fi drive with the windows down.",
+  "place": {
+    "name": "Lake Shore Drive",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.915,
+    "lon": -87.621
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "lo-fi"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-30"
+}

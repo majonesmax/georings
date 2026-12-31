@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/cruising-alhambra",
+  "title": "Cruising Alhambra",
+  "description": "A cozy little sim of the worst intersection in town.",
+  "place": {
+    "name": "Alhambra",
+    "region": "California",
+    "country": "US",
+    "lat": 34.093,
+    "lon": -118.122
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "traffic"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-14"
+}

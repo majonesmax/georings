@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/union-station-freight-at-night",
+  "title": "Union Station Freight at Night",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Union Station",
+    "region": "California",
+    "country": "US",
+    "lat": 34.061,
+    "lon": -118.231
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "signals",
+    "model-railway"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-08"
+}

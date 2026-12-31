@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/block-by-block-hollywood",
+  "title": "Block by Block: Hollywood",
+  "description": "A whole neighborhood as a toy you can poke.",
+  "place": {
+    "name": "Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.099,
+    "lon": -118.323
+  },
+  "rings": [
+    "city",
+    "transit"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "city-builder"
+  ],
+  "author": {
+    "name": "Jules W."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-22"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/our-apartment-echo-park",
+  "title": "Our Apartment, Echo Park",
+  "description": "The room I grew up in, rebuilt from memory.",
+  "place": {
+    "name": "Echo Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.08,
+    "lon": -118.26
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "kitchen"
+  ],
+  "author": {
+    "name": "Rafa G."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-11"
+}

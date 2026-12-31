@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/tivoli-gardens-summer-of-1948",
+  "title": "Tivoli Gardens, Summer of 1948",
+  "description": "Rebuilt from old photos and maps of 1948.",
+  "place": {
+    "name": "Tivoli Gardens",
+    "region": "Capital Region",
+    "country": "DK",
+    "lat": 55.672,
+    "lon": 12.566
+  },
+  "rings": [
+    "attractions",
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "1948",
+  "tags": [
+    "maplibre",
+    "pier"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-05"
+}

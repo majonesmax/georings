@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/torrance-departures",
+  "title": "Torrance Departures",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "Torrance",
+    "region": "California",
+    "country": "US",
+    "lat": 33.83,
+    "lon": -118.342
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "adsb"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-17"
+}

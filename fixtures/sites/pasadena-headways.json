@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/pasadena-headways",
+  "title": "Pasadena Headways",
+  "description": "Watch the whole network breathe through a day.",
+  "place": {
+    "name": "Pasadena",
+    "region": "California",
+    "country": "US",
+    "lat": 34.149,
+    "lon": -118.139
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "1991",
+  "tags": [
+    "threejs",
+    "live-data"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-28"
+}

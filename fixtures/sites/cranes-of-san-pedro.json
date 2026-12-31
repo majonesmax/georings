@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/cranes-of-san-pedro",
+  "title": "Cranes of San Pedro",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "San Pedro",
+    "region": "California",
+    "country": "US",
+    "lat": 33.742,
+    "lon": -118.295
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "harbor",
+    "ais"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-02"
+}

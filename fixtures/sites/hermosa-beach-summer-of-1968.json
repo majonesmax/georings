@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/hermosa-beach-summer-of-1968",
+  "title": "Hermosa Beach, Summer of 1968",
+  "description": "Every public stairway, mapped and walkable.",
+  "place": {
+    "name": "Hermosa Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.866,
+    "lon": -118.402
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "1968-1977",
+  "tags": [
+    "threejs",
+    "first-person",
+    "stairs"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-24"
+}

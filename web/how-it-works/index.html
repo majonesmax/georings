@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · georings</title>
+<meta name="description" content="No accounts, no emails, no tracking. How georings works and exactly what it keeps.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/dir.css">
+<link rel="stylesheet" href="/join/join.css">
+</head>
+<body class="page">
+<!--TOPBAR-->
+<main class="join prose">
+  <nav class="trail" aria-label="You are here"><a href="/">Top</a><span class="sep">›</span><b>How it works</b></nav>
+  <h1>No accounts. No emails. Your site is your login.</h1>
+  <p class="lede">georings is a directory of places people build in the browser. It's run in the open, and it's built so there's almost nothing about you to keep. Here's exactly how it works.</p>
+
+  <h2>What we keep</h2>
+  <table class="ledger">
+    <tr><th>Your station</th><td><b>Public.</b> Everything you type into the form: your site's address, title, description, place, lines, size, era, tags, and the name and link you want to be credited with. It's shown in the directory and saved as a small file in a <a href="https://github.com/{{REPO}}">public repository</a>, where anyone can read it, including older versions.</td></tr>
+    <tr><th>Your edit link</th><td><b>Only a fingerprint.</b> The link has a long random key in it. We keep a one-way fingerprint of that key (a SHA-256), never the key itself, so even we can't recreate your link.</td></tr>
+    <tr><th>Your email</th><td><b>Nothing.</b> We never ask for it.</td></tr>
+    <tr><th>Your IP address</th><td><b>Nothing.</b> When you use a form, we use it briefly to stop floods of submissions: it's scrambled with a random value that changes whenever the server restarts, kept in memory, and gone within the hour. It's never written down.</td></tr>
+    <tr><th>Cookies, analytics</th><td><b>None.</b> No cookies, no analytics, no tracking pixels, no ads. Fonts are served from this site, not from a font service.</td></tr>
+  </table>
+  <p class="fine">Two other parties are involved, as with most websites. Pages are delivered by Cloudflare, which handles requests to serve them. The three forms (open, edit, report) include Cloudflare Turnstile, a check that you're a person, which runs under <a href="https://www.cloudflare.com/turnstilepolicy/">Cloudflare's own policy</a>. We don't add any visitor tracking of our own.</p>
+
+  <h2>Your edit link</h2>
+  <ul>
+    <li><b>Shown once.</b> When you open a station you get a private link. Copy it, email it to yourself, or save it as a file. We can't send it to you later.</li>
+    <li><b>The key never reaches our servers in a URL.</b> It sits after the <code>#</code> in the link, a part browsers keep to themselves, so it doesn't end up in anyone's logs.</li>
+    <li><b>Lost it?</b> Prove the site is yours instead: we give you a one-line code to put on your page for a minute, our checker loads your page and sees it, and you get a fresh link. If you control the site, you can always get back in.</li>
+    <li><b>Think someone's seen it?</b> Get a new one from the edit page. The old link stops working at once.</li>
+    <li><b>A leaked link can't hijack your station.</b> Pointing a station at a different website always waits for a person to check it.</li>
+  </ul>
+
+  <h2>How a station goes live</h2>
+  <ol>
+    <li>You fill in the form. We load your site once to check it's online and public.</li>
+    <li>Your station is saved as a file in the public repository, with a permanent address and a number.</li>
+    <li>The directory rebuilds itself from the repository. Your station is usually live in about a minute.</li>
+  </ol>
+  <p>Some things wait for a quick human check first: anything on the <b>Home</b> line, and moving a station to a different website. Everything else publishes straight away and gets looked at afterwards.</p>
+
+  <h2>Homes</h2>
+  <p>A room or a house is someone's life, so homes get extra care. Home stations are only ever placed to about a kilometer (a neighborhood, never a street address), always wait for a human check, and are only allowed for your own home or a public or historic one. If your home is listed and you didn't put it there, <a href="/edit/#report">report it</a> and we'll take it down first and ask questions later.</p>
+
+  <h2>Closing a station</h2>
+  <p>Close it from your edit page and it leaves the directory, the map and every line within a minute. Its number is retired and never handed to anyone else. Because the repository keeps history, older versions of the file still exist there. If you need something erased from history too (say, a home that was listed by mistake), <a href="/edit/#report">report it</a> and we'll remove it from the history by hand.</p>
+
+  <h2>What our checker does</h2>
+  <p>It loads your site when you submit or prove ownership, about once a week to see it's still up (stations that stay down for three weeks are skipped by the lines until they're back), and once in a while to take a thumbnail. It announces itself as <code>georings-check/1.0</code> and does nothing else.</p>
+
+  <h2>All of it is open</h2>
+  <p>The code and every station's file are in the <a href="https://github.com/{{REPO}}">repository</a>. The whole directory is one download: <a href="/data/georings.json">/data/georings.json</a>. If you don't like something here, you can read exactly how it works, and tell us.</p>
+</main>
+</body>
+</html>

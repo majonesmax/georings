@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/santa-monica-tides",
+  "title": "Santa Monica Tides",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Santa Monica",
+    "region": "California",
+    "country": "US",
+    "lat": 34.023,
+    "lon": -118.494
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "ferries"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-18"
+}

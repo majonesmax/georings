@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/phoenix-sky-harbor-1984",
+  "title": "Phoenix Sky Harbor, 1984",
+  "description": "Walk around 1984, from the storefronts to the cars.",
+  "place": {
+    "name": "Phoenix Sky Harbor",
+    "region": "Arizona",
+    "country": "US",
+    "lat": 33.433,
+    "lon": -112.016
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "1984",
+  "tags": [
+    "webgpu",
+    "airport-model"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-17"
+}

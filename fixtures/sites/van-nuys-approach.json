@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/van-nuys-approach",
+  "title": "Van Nuys Approach",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Van Nuys",
+    "region": "California",
+    "country": "US",
+    "lat": 34.191,
+    "lon": -118.457
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "atc-audio",
+    "adsb"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-14"
+}

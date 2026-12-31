@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/arts-district-rail-yard",
+  "title": "Arts District Rail Yard",
+  "description": "Every freight move, live, with the horns.",
+  "place": {
+    "name": "Arts District",
+    "region": "California",
+    "country": "US",
+    "lat": 34.036,
+    "lon": -118.228
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "model-railway",
+    "night"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-25"
+}

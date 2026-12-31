@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/parking-downtown-la",
+  "title": "Parking Downtown LA",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Downtown LA",
+    "region": "California",
+    "country": "US",
+    "lat": 34.038,
+    "lon": -118.253
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "night-drive",
+    "lo-fi"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-09"
+}

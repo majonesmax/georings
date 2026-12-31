@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/through-boyle-heights-by-rail",
+  "title": "Through Boyle Heights by Rail",
+  "description": "Rebuilt from old photos and maps of 1984.",
+  "place": {
+    "name": "Boyle Heights",
+    "region": "California",
+    "country": "US",
+    "lat": 34.031,
+    "lon": -118.203
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "1984",
+  "tags": [
+    "threejs",
+    "live-trains"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-08"
+}

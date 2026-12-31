@@ -1,0 +1,64 @@
+{
+  "rings": [
+    {
+      "id": "aviation",
+      "name": "Aviation",
+      "color": "#1f6fd1",
+      "blurb": "Airports, approaches, live traffic, skies full of flights."
+    },
+    {
+      "id": "rail",
+      "name": "Rail",
+      "color": "#e0442b",
+      "blurb": "Trains, trams, yards and the lines that tie a region together."
+    },
+    {
+      "id": "transit",
+      "name": "Transit",
+      "color": "#8a3fd1",
+      "blurb": "Buses, subways, ferries: how a city actually moves."
+    },
+    {
+      "id": "driving",
+      "name": "Driving",
+      "color": "#f0a500",
+      "blurb": "Roads, drives, traffic and the view through a windshield."
+    },
+    {
+      "id": "walking",
+      "name": "Walking",
+      "color": "#2e9e4f",
+      "blurb": "Streets, trails and neighborhoods at walking speed."
+    },
+    {
+      "id": "maritime",
+      "name": "Maritime",
+      "color": "#0f9fa3",
+      "blurb": "Harbors, ships, lakes and coastlines."
+    },
+    {
+      "id": "city",
+      "name": "City",
+      "color": "#e5508f",
+      "blurb": "Sims, sandboxes and love letters to a whole place."
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "color": "#9a5b34",
+      "blurb": "Rooms, apartments and whole houses: the places people actually live. Filed at neighborhood level, never a street address."
+    },
+    {
+      "id": "parks",
+      "name": "Parks",
+      "color": "#7aa81e",
+      "blurb": "Parks, gardens, trails and beaches. The places a city keeps open."
+    },
+    {
+      "id": "attractions",
+      "name": "Attractions",
+      "color": "#f2711c",
+      "blurb": "Amusement parks, piers, zoos, museums and stadiums. The places people go for a day out."
+    }
+  ]
+}

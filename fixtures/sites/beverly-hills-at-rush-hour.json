@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/beverly-hills-at-rush-hour",
+  "title": "Beverly Hills at Rush Hour",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Beverly Hills",
+    "region": "California",
+    "country": "US",
+    "lat": 34.078,
+    "lon": -118.402
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "lo-fi"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-11"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/remembering-brooklyn-1939",
+  "title": "Remembering Brooklyn (1939)",
+  "description": "Rebuilt from old photos and maps of 1939.",
+  "place": {
+    "name": "Brooklyn",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.68,
+    "lon": -73.94
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "building",
+  "era": "1939-1948",
+  "tags": [
+    "threejs",
+    "kitchen",
+    "memory"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-18"
+}

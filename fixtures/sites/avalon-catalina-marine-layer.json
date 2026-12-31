@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/avalon-catalina-marine-layer",
+  "title": "Avalon, Catalina Marine Layer",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Avalon, Catalina",
+    "region": "California",
+    "country": "US",
+    "lat": 33.348,
+    "lon": -118.327
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "ais",
+    "ferries"
+  ],
+  "author": {
+    "name": "Rafa G."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-22"
+}

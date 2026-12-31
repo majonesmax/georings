@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/hermosa-beach-in-1939",
+  "title": "Hermosa Beach in 1939",
+  "description": "Rebuilt from old photos and maps of 1939.",
+  "place": {
+    "name": "Hermosa Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.866,
+    "lon": -118.401
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "1939",
+  "tags": [
+    "maplibre",
+    "stairs",
+    "history"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-28"
+}

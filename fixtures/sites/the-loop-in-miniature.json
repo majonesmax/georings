@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/the-loop-in-miniature",
+  "title": "The Loop in Miniature",
+  "description": "A love letter to the block, one building at a time.",
+  "place": {
+    "name": "The Loop",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.889,
+    "lon": -87.623
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "diorama"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-08"
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Lost in the ring · georings</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/dir.css">
+<!--DATA-->
+<script>
+// A badge can go live before its PR is merged. Unknown /r/<ring>/<slug>/<next|prev>/ hops land
+// here and are sent to a random member of that ring instead of a dead end.
+(() => {
+  const m = location.pathname.match(/^\/r\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\/(next|prev))?\/?$/);
+  if (!m) return;
+  const data = JSON.parse(document.getElementById('georings-data').textContent);
+  const ring = data.rings.find((r) => r.id === m[1]);
+  const pool = ring ? ring.members.filter((s) => s !== m[2]) : [];
+  if (!pool.length) { location.replace(ring ? `/map/?line=${ring.id}` : '/'); return; }
+  const slug = pool[Math.floor(Math.random() * pool.length)];
+  location.replace(data.sites.find((s) => s.slug === slug).url);
+})();
+</script>
+</head>
+<body class="page" style="display:grid;place-items:center;height:100vh;text-align:center">
+<main><p style="font:12px var(--mono);color:var(--muted)">404</p><h1 style="margin:0 0 10px">Lost in the ring</h1><p style="color:var(--muted)">That page drifted off the map.</p><p><a class="pill" href="/">Back to the directory</a></p></main>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a station · georings</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/dir.css">
+<link rel="stylesheet" href="/join/join.css">
+<script type="module" src="/badge.js"></script>
+<!--DATA-->
+</head>
+<body class="page">
+<!--TOPBAR-->
+
+<main class="join">
+  <h1>Open a station</h1>
+  <p class="lede">Built a little world about a real place? A flight tracker over your airport, a train sim of your commute, your childhood bedroom, the park down the street, your hometown the way it looked in 1980? Open a station for it. Every site is a station on one or more lines, with a permanent address in the directory, like <code>{{DOMAIN}}/LosAngeles/Westchester/1042</code>, and neighbors nearby. Someone riding the Rail Line through your town lands on yours.</p>
+  <p class="lede">Someone already built your airport? Build it anyway. Lots of people make the same place, and everyone who builds a spot shares its station on the map.</p>
+
+  <p class="trust"><b>No accounts. No emails. Your site is your login.</b> Everything you type here is published, so the form asks for nothing private. <a href="/how-it-works/">How it works, and what we keep →</a></p>
+
+  <form id="join" class="station-form" novalidate>
+    <div id="fields"></div>
+    <fieldset>
+      <legend><span>5</span>House rules</legend>
+      <label class="check wide"><input type="checkbox" name="rule-place" required> It's about a real place, free to visit, and doesn't need a login.</label>
+      <label class="check wide"><input type="checkbox" name="rule-home" required> If it's a home, it's my own, or a public or historic one.</label>
+    </fieldset>
+    <div class="errors" id="errors" role="alert" hidden></div>
+    <div class="submit-row">
+      <div class="cf-turnstile" data-sitekey="{{TURNSTILE_SITEKEY}}" data-theme="light" data-size="flexible"></div>
+      <button class="btn primary big" type="submit">Open my station</button>
+      <p class="fine">Usually live in about a minute. Home stations wait for a quick human check first.</p>
+    </div>
+  </form>
+
+  <section id="done" class="done" hidden aria-live="polite"></section>
+
+  <ol class="steps">
+    <li>
+      <h2>Add the badge</h2>
+      <p>A tiny station sign for your site. It sits in a corner over your canvas, makes no network calls, and is how the line sends riders your way. Your station's slug is filled in once you've opened it.</p>
+      <div class="builder">
+        <label>Line <select id="b-ring"></select></label>
+        <label>Your slug <input id="b-site" value="skyarium-msp" spellcheck="false"></label>
+        <label>Corner <select id="b-pos"><option>bottom-right</option><option>bottom-left</option><option>top-right</option><option>top-left</option><option>inline</option></select></label>
+        <label>Theme <select id="b-theme"><option>dark</option><option>light</option></select></label>
+      </div>
+      <pre class="snippet"><code id="b-code"></code></pre>
+      <button class="btn" id="b-copy" type="button">Copy snippet</button>
+      <div class="preview" aria-label="Badge preview"><span class="preview-label">preview</span><georing-badge id="b-preview" position="inline"></georing-badge></div>
+    </li>
+    <li>
+      <h2>Already listed?</h2>
+      <p>We seed the map with sites we love and let their makers know. To take one over, <a href="/edit/">prove the site is yours</a>: add a one-line tag to your page for a minute and the station is yours to edit.</p>
+      <p>Rather not be listed, or something's wrong? <a href="/edit/#report">Report a station</a>. No account needed.</p>
+    </li>
+  </ol>
+
+  <section class="fine-print">
+    <h2>House rules</h2>
+    <ul>
+      <li>Sites about a real place, at any size and in any era: a room, a house, a park, a theme park, a neighborhood, a city, a coastline. Today, live, or years ago.</li>
+      <li>Homes: only your own, or a public or historic one. Home sites are filed at neighborhood level (about 1 km), never a street address.</li>
+      <li>Free to visit, no login wall, works on a normal laptop.</li>
+      <li>Sites that go offline for about three weeks are skipped in ring hops until they come back.</li>
+      <li>The whole directory is open data at <a href="/data/georings.json">/data/georings.json</a>.</li>
+    </ul>
+  </section>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script type="module" src="/join/join.js"></script>
+</body>
+</html>

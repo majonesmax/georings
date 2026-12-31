@@ -1,0 +1,26 @@
+{
+  "continents": {
+    "North America": ["US", "CA", "MX", "GT", "CR", "PA", "CU", "JM", "PR", "DO", "BS"],
+    "South America": ["BR", "AR", "CL", "CO", "PE", "UY", "EC", "VE", "BO", "PY"],
+    "Europe": ["GB", "IE", "FR", "DE", "NL", "BE", "LU", "CH", "AT", "IT", "ES", "PT", "DK", "NO", "SE", "FI", "IS", "PL", "CZ", "SK", "HU", "RO", "BG", "GR", "HR", "SI", "RS", "EE", "LV", "LT", "UA", "TR"],
+    "Asia": ["JP", "KR", "CN", "TW", "HK", "SG", "MY", "TH", "VN", "PH", "ID", "IN", "AE", "QA", "IL", "SA"],
+    "Oceania": ["AU", "NZ", "FJ"],
+    "Africa": ["ZA", "EG", "MA", "KE", "NG", "GH", "ET", "TZ"]
+  },
+  "tagLabels": {
+    "threejs": "Three.js",
+    "webgpu": "WebGPU",
+    "babylonjs": "Babylon.js",
+    "maplibre": "MapLibre",
+    "cesium": "Cesium",
+    "gaussian-splats": "Gaussian Splats",
+    "live-data": "Live Data",
+    "adsb": "ADS-B",
+    "ais": "AIS",
+    "gtfs": "GTFS",
+    "atc-audio": "ATC Audio"
+  },
+  "builtWith": ["threejs", "webgpu", "babylonjs", "maplibre", "cesium", "gaussian-splats", "unity", "godot", "p5js"],
+  "subcategoryMin": 2,
+  "listAllUpTo": 40
+}

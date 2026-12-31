@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/grand-central-freight-at-night",
+  "title": "Grand Central Freight at Night",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Grand Central",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.747,
+    "lon": -73.98
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "live-trains",
+    "model-railway"
+  ],
+  "author": {
+    "name": "Mei Chen"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-02"
+}

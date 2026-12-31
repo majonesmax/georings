@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/pasadena-in-1996",
+  "title": "Pasadena in 1996",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "Pasadena",
+    "region": "California",
+    "country": "US",
+    "lat": 34.148,
+    "lon": -118.142
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "1996-2004",
+  "tags": [
+    "webgpu",
+    "night",
+    "freight"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-13"
+}

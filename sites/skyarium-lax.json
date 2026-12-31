@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://lax.skyarium.app",
+  "title": "Skyarium – LAX",
+  "description": "Put your mind on airplane mode. Watch LAX's real traffic from under the 24R approach, over the south runways or from Griffith Observatory.",
+  "place": {
+    "name": "Los Angeles",
+    "region": "California",
+    "country": "US",
+    "lat": 33.9416,
+    "lon": -118.4085
+  },
+  "rings": ["aviation"],
+  "scale": "city",
+  "era": "live",
+  "tags": ["threejs", "live-data", "ambient"],
+  "author": { "name": "Skyarium" },
+  "claimed": true,
+  "badge": false,
+  "source": "seed",
+  "address": "LosAngeles/Westchester/1001",
+  "added": "2026-12-27"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/bedroom-window-torrance",
+  "title": "Bedroom Window, Torrance",
+  "description": "A cozy walkthrough of the house, rain on the windows.",
+  "place": {
+    "name": "Torrance",
+    "region": "California",
+    "country": "US",
+    "lat": 33.84,
+    "lon": -118.34
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "bedroom",
+    "kitchen"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-18"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/night-arrivals-hawthorne",
+  "title": "Night Arrivals: Hawthorne",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Hawthorne",
+    "region": "California",
+    "country": "US",
+    "lat": 33.916,
+    "lon": -118.353
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "adsb"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-07"
+}

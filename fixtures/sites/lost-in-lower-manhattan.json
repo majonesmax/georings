@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/lost-in-lower-manhattan",
+  "title": "Lost in Lower Manhattan",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Lower Manhattan",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.703,
+    "lon": -74.008
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "stairs"
+  ],
+  "author": {
+    "name": "Noor H."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-12"
+}

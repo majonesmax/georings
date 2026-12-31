@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/highland-park-at-dawn",
+  "title": "Highland Park at Dawn",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Highland Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.117,
+    "lon": -118.187
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "1987",
+  "tags": [
+    "gaussian-splats",
+    "stairs"
+  ],
+  "author": {
+    "name": "Jules W."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-10"
+}

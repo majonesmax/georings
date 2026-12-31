@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/a-walk-in-echo-park",
+  "title": "A Walk in Echo Park",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Echo Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.082,
+    "lon": -118.256
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "first-person"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-27"
+}

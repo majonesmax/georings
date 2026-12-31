@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/ships-off-wilmington",
+  "title": "Ships off Wilmington",
+  "description": "Walk around 1999, from the storefronts to the cars.",
+  "place": {
+    "name": "Wilmington",
+    "region": "California",
+    "country": "US",
+    "lat": 33.78,
+    "lon": -118.265
+  },
+  "rings": [
+    "maritime",
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "1999",
+  "tags": [
+    "threejs",
+    "ais"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-25"
+}

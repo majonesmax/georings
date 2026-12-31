@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/portland-on-foot",
+  "title": "Portland on Foot",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "lat": 45.515,
+    "lon": -122.676
+  },
+  "rings": [
+    "walking",
+    "transit"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-01"
+}

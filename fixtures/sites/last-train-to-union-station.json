@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/last-train-to-union-station",
+  "title": "Last Train to Union Station",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "Union Station",
+    "region": "California",
+    "country": "US",
+    "lat": 34.058,
+    "lon": -118.241
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "subway",
+    "live-data"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-17"
+}

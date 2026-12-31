@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/phoenix-sky-harbor-pattern-work",
+  "title": "Phoenix Sky Harbor Pattern Work",
+  "description": "Real ADS-B traffic over a hand-built model of the field.",
+  "place": {
+    "name": "Phoenix Sky Harbor",
+    "region": "Arizona",
+    "country": "US",
+    "lat": 33.432,
+    "lon": -112.008
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "adsb"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-02"
+}

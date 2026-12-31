@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/last-train-to-north-hollywood",
+  "title": "Last Train to North Hollywood",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "North Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.188,
+    "lon": -118.381
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "buses",
+    "subway"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-11"
+}

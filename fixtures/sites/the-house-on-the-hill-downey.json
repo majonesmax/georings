@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/the-house-on-the-hill-downey",
+  "title": "The House on the Hill, Downey",
+  "description": "Our first apartment, every shelf and plant.",
+  "place": {
+    "name": "Downey",
+    "region": "California",
+    "country": "US",
+    "lat": 33.94,
+    "lon": -118.13
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "kitchen",
+    "bedroom"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-03"
+}

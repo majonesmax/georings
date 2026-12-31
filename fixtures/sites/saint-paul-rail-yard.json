@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/saint-paul-rail-yard",
+  "title": "Saint Paul Rail Yard",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Saint Paul",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.959,
+    "lon": -93.095
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "signals",
+    "night"
+  ],
+  "author": {
+    "name": "Jules W."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-27"
+}

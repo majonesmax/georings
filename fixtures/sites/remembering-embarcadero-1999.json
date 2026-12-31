@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/remembering-embarcadero-1999",
+  "title": "Remembering Embarcadero (1999)",
+  "description": "The tide, the fog and the boats, live.",
+  "place": {
+    "name": "Embarcadero",
+    "region": "California",
+    "country": "US",
+    "lat": 37.797,
+    "lon": -122.393
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "1999-2008",
+  "tags": [
+    "maplibre",
+    "ais"
+  ],
+  "author": {
+    "name": "Mei Chen"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-18"
+}

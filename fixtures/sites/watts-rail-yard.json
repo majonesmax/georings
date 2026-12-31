@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/watts-rail-yard",
+  "title": "Watts Rail Yard",
+  "description": "Every freight move, live, with the horns.",
+  "place": {
+    "name": "Watts",
+    "region": "California",
+    "country": "US",
+    "lat": 33.947,
+    "lon": -118.241
+  },
+  "rings": [
+    "rail",
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "freight"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-27"
+}

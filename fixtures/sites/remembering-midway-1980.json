@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/remembering-midway-1980",
+  "title": "Remembering Midway (1980)",
+  "description": "Walk around 1980, from the storefronts to the cars.",
+  "place": {
+    "name": "Midway",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.792,
+    "lon": -87.756
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "1980",
+  "tags": [
+    "maplibre",
+    "adsb"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-03"
+}

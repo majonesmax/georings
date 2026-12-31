@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/san-jose-dollhouse",
+  "title": "San Jose Dollhouse",
+  "description": "A love letter to the block, one building at a time.",
+  "place": {
+    "name": "San Jose",
+    "region": "California",
+    "country": "US",
+    "lat": 37.338,
+    "lon": -121.889
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "diorama"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-08"
+}

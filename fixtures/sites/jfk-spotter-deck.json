@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/jfk-spotter-deck",
+  "title": "JFK Spotter Deck",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "JFK",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.637,
+    "lon": -73.779
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "spotting"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-23"
+}

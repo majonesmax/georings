@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/playa-vista-approach",
+  "title": "Playa Vista Approach",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Playa Vista",
+    "region": "California",
+    "country": "US",
+    "lat": 33.979,
+    "lon": -118.423
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "night"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-07"
+}

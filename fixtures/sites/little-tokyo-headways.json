@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/little-tokyo-headways",
+  "title": "Little Tokyo Headways",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Little Tokyo",
+    "region": "California",
+    "country": "US",
+    "lat": 34.055,
+    "lon": -118.236
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "live-data",
+    "buses"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-06"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/through-compton-by-rail",
+  "title": "Through Compton by Rail",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Compton",
+    "region": "California",
+    "country": "US",
+    "lat": 33.898,
+    "lon": -118.216
+  },
+  "rings": [
+    "rail",
+    "aviation"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "freight"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-25"
+}

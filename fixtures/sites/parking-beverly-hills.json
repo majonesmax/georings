@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/parking-beverly-hills",
+  "title": "Parking Beverly Hills",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Beverly Hills",
+    "region": "California",
+    "country": "US",
+    "lat": 34.075,
+    "lon": -118.404
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "night-drive"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-19"
+}

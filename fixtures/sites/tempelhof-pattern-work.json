@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/tempelhof-pattern-work",
+  "title": "Tempelhof Pattern Work",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Tempelhof",
+    "region": "Berlin",
+    "country": "DE",
+    "lat": 52.47,
+    "lon": 13.409
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "adsb",
+    "airport-model"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-31"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/picnic-at-hyde-park",
+  "title": "Picnic at Hyde Park",
+  "description": "The whole park as a little diorama, with the ducks.",
+  "place": {
+    "name": "Hyde Park",
+    "region": "England",
+    "country": "GB",
+    "lat": 51.513,
+    "lon": -0.169
+  },
+  "rings": [
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "trails",
+    "picnic"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-27"
+}

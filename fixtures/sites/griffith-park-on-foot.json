@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/griffith-park-on-foot",
+  "title": "Griffith Park on Foot",
+  "description": "A walking tour that changes with the weather.",
+  "place": {
+    "name": "Griffith Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.137,
+    "lon": -118.291
+  },
+  "rings": [
+    "walking",
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "stairs"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-12"
+}

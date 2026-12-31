@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/remembering-long-beach-1991",
+  "title": "Remembering Long Beach (1991)",
+  "description": "Container cranes, tugs and tankers, in real time.",
+  "place": {
+    "name": "Long Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.771,
+    "lon": -118.194
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "1991",
+  "tags": [
+    "maplibre",
+    "ais",
+    "tides"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-22"
+}

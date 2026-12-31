@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/yamanote-rail-yard",
+  "title": "Yamanote Rail Yard",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Yamanote",
+    "region": "Tokyo",
+    "country": "JP",
+    "lat": 35.675,
+    "lon": 139.762
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "signals"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-24"
+}

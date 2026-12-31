@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/o-hare-approach",
+  "title": "O'Hare Approach",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "O'Hare",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.979,
+    "lon": -87.913
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "atc-audio"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-22"
+}

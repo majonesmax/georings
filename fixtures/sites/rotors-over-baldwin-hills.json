@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/rotors-over-baldwin-hills",
+  "title": "Rotors over Baldwin Hills",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Baldwin Hills",
+    "region": "California",
+    "country": "US",
+    "lat": 34.006,
+    "lon": -118.358
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "adsb"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-30"
+}

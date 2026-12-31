@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/parking-golden-gate",
+  "title": "Parking Golden Gate",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Golden Gate",
+    "region": "California",
+    "country": "US",
+    "lat": 37.818,
+    "lon": -122.476
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "1987",
+  "tags": [
+    "threejs",
+    "night-drive"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-17"
+}

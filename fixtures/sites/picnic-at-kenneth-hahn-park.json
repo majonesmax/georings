@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/picnic-at-kenneth-hahn-park",
+  "title": "Picnic at Kenneth Hahn Park",
+  "description": "The whole park as a little diorama, with the ducks.",
+  "place": {
+    "name": "Kenneth Hahn Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.005,
+    "lon": -118.37
+  },
+  "rings": [
+    "parks"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "gardens",
+    "fountains"
+  ],
+  "author": {
+    "name": "Mei Chen"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-29"
+}

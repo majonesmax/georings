@@ -1,0 +1,18 @@
+{
+  "loopThreshold": 8,
+  "loopColor": "#1b1d22",
+  "metros": [
+    { "id": "los-angeles", "name": "Los Angeles", "code": "LA", "lat": 34.02, "lon": -118.3, "radiusKm": 95, "path": "LosAngeles" },
+    { "id": "minneapolis-st-paul", "name": "Minneapolis–St. Paul", "code": "MSP", "lat": 44.96, "lon": -93.2, "radiusKm": 60, "path": "TwinCities" },
+    { "id": "san-francisco", "name": "San Francisco Bay", "code": "SF", "lat": 37.7, "lon": -122.3, "radiusKm": 80, "path": "BayArea" },
+    { "id": "seattle", "name": "Seattle", "code": "SEA", "lat": 47.6, "lon": -122.33, "radiusKm": 60, "path": "Seattle" },
+    { "id": "chicago", "name": "Chicago", "code": "CHI", "lat": 41.88, "lon": -87.7, "radiusKm": 60, "path": "Chicago" },
+    { "id": "new-york", "name": "New York", "code": "NYC", "lat": 40.73, "lon": -73.95, "radiusKm": 70, "path": "NewYork" },
+    { "id": "london", "name": "London", "code": "LDN", "lat": 51.5, "lon": -0.12, "radiusKm": 60, "path": "London" },
+    { "id": "berlin", "name": "Berlin", "code": "BER", "lat": 52.52, "lon": 13.4, "radiusKm": 50, "path": "Berlin" },
+    { "id": "tokyo", "name": "Tokyo", "code": "TYO", "lat": 35.68, "lon": 139.76, "radiusKm": 70, "path": "Tokyo" },
+    { "id": "sydney", "name": "Sydney", "code": "SYD", "lat": -33.87, "lon": 151.2, "radiusKm": 60, "path": "Sydney" },
+    { "id": "copenhagen", "name": "Copenhagen", "code": "CPH", "lat": 55.68, "lon": 12.57, "radiusKm": 40, "path": "Copenhagen" },
+    { "id": "mexico-city", "name": "Mexico City", "code": "CDMX", "lat": 19.43, "lon": -99.13, "radiusKm": 60, "path": "MexicoCity" }
+  ]
+}

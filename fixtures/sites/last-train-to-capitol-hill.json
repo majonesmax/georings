@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/last-train-to-capitol-hill",
+  "title": "Last Train to Capitol Hill",
+  "description": "Live vehicle positions from the GTFS feed, as a tiny city.",
+  "place": {
+    "name": "Capitol Hill",
+    "region": "Washington",
+    "country": "US",
+    "lat": 47.629,
+    "lon": -122.318
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "gtfs",
+    "subway"
+  ],
+  "author": {
+    "name": "Jules W."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-27"
+}

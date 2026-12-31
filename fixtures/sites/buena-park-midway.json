@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/buena-park-midway",
+  "title": "Buena Park Midway",
+  "description": "A day at the park, from the gates to the fireworks.",
+  "place": {
+    "name": "Buena Park",
+    "region": "California",
+    "country": "US",
+    "lat": 33.846,
+    "lon": -118.003
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "carousel",
+    "pier"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-27"
+}

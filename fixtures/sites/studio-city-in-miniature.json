@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/studio-city-in-miniature",
+  "title": "Studio City in Miniature",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Studio City",
+    "region": "California",
+    "country": "US",
+    "lat": 34.137,
+    "lon": -118.387
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "toy"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-04"
+}

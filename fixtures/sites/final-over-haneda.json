@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/final-over-haneda",
+  "title": "Final over Haneda",
+  "description": "Live arrivals and departures, rendered in the browser.",
+  "place": {
+    "name": "Haneda",
+    "region": "Tokyo",
+    "country": "JP",
+    "lat": 35.548,
+    "lon": 139.781
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "helicopters"
+  ],
+  "author": {
+    "name": "lowpoly_lu"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-04"
+}

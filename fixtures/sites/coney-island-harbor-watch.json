@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/coney-island-harbor-watch",
+  "title": "Coney Island Harbor Watch",
+  "description": "Live AIS ship traffic in a hand-modeled harbor.",
+  "place": {
+    "name": "Coney Island",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.579,
+    "lon": -73.984
+  },
+  "rings": [
+    "maritime",
+    "attractions"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "tides"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-13"
+}

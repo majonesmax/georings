@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/venice-dollhouse",
+  "title": "Venice Dollhouse",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Venice",
+    "region": "California",
+    "country": "US",
+    "lat": 33.983,
+    "lon": -118.474
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "history"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-26"
+}

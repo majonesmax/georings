@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/shibuya-in-miniature",
+  "title": "Shibuya in Miniature",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Shibuya",
+    "region": "Tokyo",
+    "country": "JP",
+    "lat": 35.664,
+    "lon": 139.706
+  },
+  "rings": [
+    "city",
+    "walking"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "history"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-28"
+}

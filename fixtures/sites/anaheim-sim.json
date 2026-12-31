@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/anaheim-sim",
+  "title": "Anaheim Sim",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Anaheim",
+    "region": "California",
+    "country": "US",
+    "lat": 33.834,
+    "lon": -117.912
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "babylonjs",
+    "city-builder"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-19"
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/coney-island-in-1962",
+  "title": "Coney Island in 1962",
+  "description": "Walk around 1962, from the storefronts to the cars.",
+  "place": {
+    "name": "Coney Island",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.572,
+    "lon": -73.985
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "1962",
+  "tags": [
+    "threejs",
+    "zoo"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-24"
+}

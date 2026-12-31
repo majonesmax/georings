@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/boyle-heights-junction",
+  "title": "Boyle Heights Junction",
+  "description": "Every freight move, live, with the horns.",
+  "place": {
+    "name": "Boyle Heights",
+    "region": "California",
+    "country": "US",
+    "lat": 34.037,
+    "lon": -118.209
+  },
+  "rings": [
+    "rail",
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "freight"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-10"
+}

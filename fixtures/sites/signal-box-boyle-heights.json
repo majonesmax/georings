@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/signal-box-boyle-heights",
+  "title": "Signal Box Boyle Heights",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "Boyle Heights",
+    "region": "California",
+    "country": "US",
+    "lat": 34.038,
+    "lon": -118.201
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "live-trains"
+  ],
+  "author": {
+    "name": "Jules W."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-27"
+}

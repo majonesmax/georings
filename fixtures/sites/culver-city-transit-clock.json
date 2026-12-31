@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/culver-city-transit-clock",
+  "title": "Culver City Transit Clock",
+  "description": "Watch the whole network breathe through a day.",
+  "place": {
+    "name": "Culver City",
+    "region": "California",
+    "country": "US",
+    "lat": 34.025,
+    "lon": -118.398
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "live-data",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-17"
+}

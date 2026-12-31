@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/anaheim-resort-summer-of-1996",
+  "title": "Anaheim Resort, Summer of 1996",
+  "description": "Walk around 1996, from the storefronts to the cars.",
+  "place": {
+    "name": "Anaheim Resort",
+    "region": "California",
+    "country": "US",
+    "lat": 33.81,
+    "lon": -117.918
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "1996",
+  "tags": [
+    "threejs",
+    "zoo",
+    "roller-coasters"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-18"
+}

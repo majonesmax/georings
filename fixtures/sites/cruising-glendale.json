@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/cruising-glendale",
+  "title": "Cruising Glendale",
+  "description": "A lo-fi drive with the windows down.",
+  "place": {
+    "name": "Glendale",
+    "region": "California",
+    "country": "US",
+    "lat": 34.141,
+    "lon": -118.259
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "lo-fi"
+  ],
+  "author": {
+    "name": "nightshift.dev"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-25"
+}

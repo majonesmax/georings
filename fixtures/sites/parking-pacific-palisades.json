@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/parking-pacific-palisades",
+  "title": "Parking Pacific Palisades",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Pacific Palisades",
+    "region": "California",
+    "country": "US",
+    "lat": 34.046,
+    "lon": -118.528
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "lo-fi"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-14"
+}

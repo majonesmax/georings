@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/the-glendale-local",
+  "title": "The Glendale Local",
+  "description": "A slow, live diorama of the line at night.",
+  "place": {
+    "name": "Glendale",
+    "region": "California",
+    "country": "US",
+    "lat": 34.143,
+    "lon": -118.255
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "freight"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-05"
+}

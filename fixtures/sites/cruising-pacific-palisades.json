@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/cruising-pacific-palisades",
+  "title": "Cruising Pacific Palisades",
+  "description": "Live traffic speeds as rivers of light.",
+  "place": {
+    "name": "Pacific Palisades",
+    "region": "California",
+    "country": "US",
+    "lat": 34.044,
+    "lon": -118.527
+  },
+  "rings": [
+    "driving",
+    "walking"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "traffic",
+    "freeways"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-13"
+}

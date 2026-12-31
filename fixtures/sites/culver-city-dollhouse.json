@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/culver-city-dollhouse",
+  "title": "Culver City Dollhouse",
+  "description": "A whole neighborhood as a toy you can poke.",
+  "place": {
+    "name": "Culver City",
+    "region": "California",
+    "country": "US",
+    "lat": 34.02,
+    "lon": -118.392
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "diorama"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-17"
+}

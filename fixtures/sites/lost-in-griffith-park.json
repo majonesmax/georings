@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/lost-in-griffith-park",
+  "title": "Lost in Griffith Park",
+  "description": "A walking tour that changes with the weather.",
+  "place": {
+    "name": "Griffith Park",
+    "region": "California",
+    "country": "US",
+    "lat": 34.141,
+    "lon": -118.295
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "first-person",
+    "stairs"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-24"
+}

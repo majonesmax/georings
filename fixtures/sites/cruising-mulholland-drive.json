@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/cruising-mulholland-drive",
+  "title": "Cruising Mulholland Drive",
+  "description": "A cozy little sim of the worst intersection in town.",
+  "place": {
+    "name": "Mulholland Drive",
+    "region": "California",
+    "country": "US",
+    "lat": 34.128,
+    "lon": -118.431
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "neighborhood",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "freeways"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-26"
+}

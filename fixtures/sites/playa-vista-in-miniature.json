@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/playa-vista-in-miniature",
+  "title": "Playa Vista in Miniature",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Playa Vista",
+    "region": "California",
+    "country": "US",
+    "lat": 33.981,
+    "lon": -118.432
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "gaussian-splats",
+    "city-builder"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-02"
+}

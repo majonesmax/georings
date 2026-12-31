@@ -1,0 +1,408 @@
+// The data model: validation, slugs, addresses, metros, spots, eras and line routing.
+// Pure functions with no Node imports, shared by the build (scripts/) and the Worker (worker/).
+
+// An edit key is never stored, only its SHA-256: "sha256:<64 hex>". Safe to publish; the key is 256 random bits.
+export const EDIT_KEY_RE = /^sha256:[0-9a-f]{64}$/;
+export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const TAG_RE = /^[a-z0-9][a-z0-9-]{0,23}$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function slugify(s) {
+  return String(s)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48)
+    .replace(/-+$/, '');
+}
+
+/** Canonical form of a site URL: https only, lowercase host, no hash, no bare trailing slash. */
+export function normalizeUrl(u) {
+  const x = new URL(String(u).trim());
+  if (x.protocol !== 'https:') throw new Error('URL must start with https://');
+  if (x.username || x.password) throw new Error('URL must not contain credentials');
+  x.hash = '';
+  let s = x.toString();
+  if (x.pathname === '/' && !x.search) s = s.replace(/\/$/, '');
+  return s;
+}
+
+const SITE_KEYS = new Set([
+  '$schema', 'slug', 'url', 'title', 'description', 'place', 'rings', 'tags',
+  'author', 'claimed', 'badge', 'source', 'added', 'image', 'address', 'scale', 'era', 'editKey',
+]);
+
+// How much of the world a site models, smallest first.
+export const SCALES = ['room', 'building', 'grounds', 'neighborhood', 'city', 'region'];
+// When it is: "live" (real-time data), "present" (today, not live), a year "1980" or a range "1975-1985".
+export const ERA_RE = /^(live|present|\d{3,4}(?:-\d{3,4})?)$/;
+// Sites on these lines are someone's home: coordinates are kept to 2 decimals (about 1 km).
+export const PRIVATE_RINGS = ['home'];
+export const isPrivate = (site) => (site.rings || []).some((r) => PRIVATE_RINGS.includes(r));
+const decimals = (n) => (String(n).split('.')[1] || '').length;
+const PLACE_KEYS = new Set(['name', 'region', 'country', 'lat', 'lon']);
+
+const str = (v, min, max) => typeof v === 'string' && v.trim().length >= min && v.length <= max;
+
+/** Returns a list of human-readable problems with one site entry. */
+export function validateSite(site, ringIds) {
+  const e = [];
+  for (const k of Object.keys(site)) if (!SITE_KEYS.has(k)) e.push(`unknown field "${k}"`);
+
+  if (!SLUG_RE.test(site.slug || '') || site.slug.length > 48) e.push('slug must be lowercase words joined by dashes');
+
+  try {
+    if (normalizeUrl(site.url) !== site.url) e.push(`url should be written as ${normalizeUrl(site.url)}`);
+  } catch (err) {
+    e.push(`url: ${err.message}`);
+  }
+  if (!str(site.title, 1, 60)) e.push('title is required, at most 60 characters');
+  if (!str(site.description, 1, 200)) e.push('description is required, at most 200 characters');
+
+  const p = site.place;
+  if (!p || typeof p !== 'object') e.push('place is required');
+  else {
+    for (const k of Object.keys(p)) if (!PLACE_KEYS.has(k)) e.push(`unknown place field "${k}"`);
+    if (!str(p.name, 1, 80)) e.push('place.name is required, at most 80 characters');
+    if (p.region !== undefined && !str(p.region, 1, 60)) e.push('place.region must be at most 60 characters');
+    if (p.country !== undefined && !/^[A-Z]{2}$/.test(p.country)) e.push('place.country must be a 2-letter code like US');
+    if (typeof p.lat !== 'number' || p.lat < -90 || p.lat > 90) e.push('place.lat must be a number between -90 and 90');
+    if (typeof p.lon !== 'number' || p.lon < -180 || p.lon > 180) e.push('place.lon must be a number between -180 and 180');
+  }
+
+  if (!Array.isArray(site.rings) || site.rings.length < 1 || site.rings.length > 3) e.push('rings must list 1 to 3 rings');
+  else {
+    for (const r of site.rings) if (!ringIds.includes(r)) e.push(`unknown ring "${r}"`);
+    if (new Set(site.rings).size !== site.rings.length) e.push('rings contains duplicates');
+  }
+
+  if (site.tags !== undefined) {
+    if (!Array.isArray(site.tags) || site.tags.length > 8) e.push('tags must be a list of at most 8');
+    else for (const t of site.tags) if (!TAG_RE.test(t)) e.push(`tag "${t}" must be lowercase letters, digits or dashes`);
+  }
+
+  if (!site.author || !str(site.author.name, 1, 60)) e.push('author.name is required, at most 60 characters');
+  else if (site.author.url !== undefined) {
+    try {
+      normalizeUrl(site.author.url);
+    } catch (err) {
+      e.push(`author.url: ${err.message}`);
+    }
+  }
+
+  if (typeof site.claimed !== 'boolean') e.push('claimed must be true or false');
+  if (site.badge !== undefined && typeof site.badge !== 'boolean') e.push('badge must be true or false');
+  if (site.source !== undefined && !str(site.source, 1, 60)) e.push('source must be at most 60 characters');
+  if (!DATE_RE.test(site.added || '')) e.push('added must be a date like 2026-12-27');
+  if (site.scale !== undefined && !SCALES.includes(site.scale)) e.push(`scale must be one of ${SCALES.join(', ')}`);
+  if (site.era !== undefined) {
+    if (!ERA_RE.test(site.era)) e.push('era must be live, present, a year like 1980 or a range like 1975-1985');
+    else if (/-/.test(site.era) && +site.era.split('-')[0] > +site.era.split('-')[1]) e.push('era range must run from earlier to later');
+  }
+  if (p && isPrivate(site) && (decimals(p.lat) > 2 || decimals(p.lon) > 2)) e.push('home sites keep coordinates to 2 decimals (about 1 km), for privacy');
+  if (site.address !== undefined && !ADDRESS_RE.test(site.address)) e.push('address must look like LosAngeles/Westchester/1042');
+  if (site.editKey !== undefined && !EDIT_KEY_RE.test(site.editKey)) e.push('editKey must be sha256: followed by 64 hex digits');
+  if (site.image !== undefined) {
+    try {
+      normalizeUrl(site.image);
+    } catch (err) {
+      e.push(`image: ${err.message}`);
+    }
+  }
+  return e;
+}
+
+/** Validates every site plus cross-site rules. Returns [{slug, errors}] for sites with problems. */
+export function validateAll(sites, rings, closed = []) {
+  const ringIds = rings.map((r) => r.id);
+  const out = [];
+  const seen = new Map();
+  for (const c of closed) if (!c.to) seen.set('#' + c.number, `closed station ${c.address}`);
+  for (const s of sites) {
+    const errors = validateSite(s, ringIds);
+    const prior = seen.get(s.url);
+    if (prior) errors.push(`same url as ${prior}`);
+    else seen.set(s.url, s.slug);
+    const num = s.address && ADDRESS_RE.test(s.address) ? s.address.split('/')[2] : null;
+    if (num) {
+      if (seen.has('#' + num)) errors.push(`station number ${num} is already taken by ${seen.get('#' + num)}`);
+      else seen.set('#' + num, s.slug);
+    }
+    if (errors.length) out.push({ slug: s.slug, errors });
+  }
+  return out;
+}
+
+export const isDormant = (health, slug, threshold) => (health[slug]?.failures || 0) >= threshold;
+
+export function haversine(a, b) {
+  const r = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
+    Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * Orders places into a closed route (nearest neighbour, then 2-opt), so "next" is usually
+ * somewhere nearby and a line tours a region before moving on. Starts at the westernmost
+ * place and heads toward its closer neighbour. Deterministic for a given input.
+ */
+export function tour(items, pos = (s) => s.place) {
+  const sorted = [...items].sort((a, b) => (a.slug || a.id).localeCompare(b.slug || b.id));
+  const n = sorted.length;
+  if (n <= 2) return sorted.sort((a, b) => pos(a).lon - pos(b).lon);
+  const P = sorted.map(pos);
+  const D = P.map((a) => P.map((b) => haversine(a, b)));
+  let start = 0;
+  for (let i = 1; i < n; i++) if (P[i].lon < P[start].lon) start = i;
+  const used = new Array(n).fill(false);
+  const t = [start];
+  used[start] = true;
+  for (let k = 1; k < n; k++) {
+    const last = t[t.length - 1];
+    let best = -1;
+    for (let j = 0; j < n; j++) if (!used[j] && (best < 0 || D[last][j] < D[last][best])) best = j;
+    t.push(best);
+    used[best] = true;
+  }
+  for (let pass = 0, improved = true; improved && pass < 60; pass++) {
+    improved = false;
+    for (let i = 0; i < n - 1; i++) {
+      for (let j = i + 2; j < n; j++) {
+        if (i === 0 && j === n - 1) continue;
+        const a = t[i], b = t[i + 1], c = t[j], d = t[(j + 1) % n];
+        if (D[a][c] + D[b][d] < D[a][b] + D[c][d] - 1e-9) {
+          for (let x = i + 1, y = j; x < y; x++, y--) [t[x], t[y]] = [t[y], t[x]];
+          improved = true;
+        }
+      }
+    }
+  }
+  const at = t.indexOf(start);
+  let r = [...t.slice(at), ...t.slice(0, at)];
+  if (D[r[0]][r[n - 1]] < D[r[0]][r[1]]) r = [r[0], ...r.slice(1).reverse()];
+  return r.map((i) => sorted[i]);
+}
+
+/**
+ * Puts every site in a metro: the nearest curated metro (metros.json) within its radius,
+ * otherwise an automatic cluster of sites within 60 km, named after its first site's place.
+ */
+export function assignMetros(sites, curated) {
+  const metros = curated.map((m) => ({ ...m, sites: [] }));
+  const auto = [];
+  for (const s of [...sites].sort((a, b) => a.slug.localeCompare(b.slug))) {
+    let best = null;
+    let bd = Infinity;
+    for (const m of metros) {
+      const d = haversine(s.place, m);
+      if (d <= m.radiusKm && d < bd) { best = m; bd = d; }
+    }
+    if (!best) {
+      best = auto.find((m) => haversine(s.place, m) <= 60);
+      if (!best) {
+        const name = s.place.name;
+        best = { id: slugify(name), name, code: (name.match(/\b[A-Z]/g) || [name[0]]).join('').slice(0, 3).toUpperCase(), lat: s.place.lat, lon: s.place.lon, sites: [], auto: true };
+        while (metros.some((m) => m.id === best.id) || auto.some((m) => m.id === best.id)) best.id += '-x';
+        auto.push(best);
+      }
+    }
+    best.sites.push(s.slug);
+  }
+  return [...metros, ...auto].filter((m) => m.sites.length);
+}
+
+/** Member numbers (#001, #002…) by date added, then slug. Stable as long as entries aren't backdated. */
+export function memberNumbers(sites) {
+  const sorted = [...sites].sort((a, b) => a.added.localeCompare(b.added) || a.slug.localeCompare(b.slug));
+  return Object.fromEntries(sorted.map((s, i) => [s.slug, i + 1]));
+}
+
+/**
+ * An open path through items: starts at the item nearest `from`, then nearest neighbour,
+ * then 2-opt with the far end pulled toward `to`. Used for a line's run through one metro.
+ */
+export function openPath(items, from, to) {
+  const sorted = [...items].sort((a, b) => a.slug.localeCompare(b.slug));
+  const n = sorted.length;
+  if (n <= 1) return sorted;
+  const P = sorted.map((s) => s.place);
+  const d = (i, j) => (j === n ? (to ? haversine(P[i], to) : 0) : haversine(P[i], P[j]));
+  let start = 0;
+  for (let i = 1; i < n; i++) if (haversine(P[i], from) < haversine(P[start], from)) start = i;
+  const used = new Array(n).fill(false);
+  const t = [start];
+  used[start] = true;
+  for (let k = 1; k < n; k++) {
+    const last = t[t.length - 1];
+    let best = -1;
+    for (let j = 0; j < n; j++) if (!used[j] && (best < 0 || d(last, j) < d(last, best))) best = j;
+    t.push(best);
+    used[best] = true;
+  }
+  t.push(n); // virtual end point
+  for (let pass = 0, improved = true; improved && pass < 60; pass++) {
+    improved = false;
+    for (let i = 0; i < n - 1; i++) {
+      for (let j = i + 2; j < n; j++) {
+        const a = t[i], b = t[i + 1], c = t[j], e = t[j + 1];
+        const dd = (x, y) => (y === n ? d(x, n) : x === n ? d(y, n) : d(x, y));
+        if (dd(a, c) + dd(b, e) < dd(a, b) + dd(c, e) - 1e-9) {
+          for (let x = i + 1, y = j; x < y; x++, y--) [t[x], t[y]] = [t[y], t[x]];
+          improved = true;
+        }
+      }
+    }
+  }
+  return t.slice(0, n).map((i) => sorted[i]);
+}
+
+/**
+ * A type line's full route: metros in tour order, and one tidy run through each metro that
+ * enters from the previous metro and leaves toward the next. One entry and one exit per city.
+ */
+export function routeLine(members, metroOf, metrosById) {
+  const groups = new Map();
+  for (const s of members) {
+    const id = metroOf[s.slug];
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(s);
+  }
+  if (groups.size === 1) return tour(members);
+  const order = tour([...groups.keys()].map((id) => ({ slug: id, place: metrosById[id] })));
+  return order.flatMap((m, i) => {
+    const prev = order[(i - 1 + order.length) % order.length].place;
+    const next = order[(i + 1) % order.length].place;
+    return openPath(groups.get(m.slug), prev, next);
+  });
+}
+
+// ---- addresses: georings.net/<Metro>/<Neighborhood>/<station number> -------------------------------
+// Every site is a station with a permanent address, GeoCities-style. The address is written into the site's
+// JSON when it joins and never recomputed, so the URL survives moves and re-clustering.
+export const ADDRESS_RE = /^([A-Z][A-Za-z0-9]{1,39})\/([A-Z][A-Za-z0-9]{1,39})\/([1-9]\d{3,5})$/;
+export const FIRST_STATION = 1001;
+
+/** "Marina del Rey" -> "MarinaDelRey", "O'Hare" -> "OHare". */
+export function camel(s) {
+  const c = String(s)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['\u2019]/g, '')
+    .split(/[^A-Za-z0-9]+/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join('')
+    .slice(0, 40);
+  return /^[A-Z]/.test(c) ? c : c ? `No${c}`.slice(0, 40) : '';
+}
+/** "FortSnelling" -> "Fort Snelling" */
+export const decamel = (s) => s.replace(/([a-z])([A-Z0-9])/g, '$1 $2');
+
+export const metroPath = (m) => m.path || camel(m.name);
+export function hoodPath(name, mpath) {
+  const h = camel(name);
+  return !h || h === mpath ? 'Central' : h;
+}
+export const stationNumber = (s) => Number(s.address.split('/')[2]);
+/** The next unused station number. Closed stations keep theirs forever, so it's never reused. */
+export function nextStationNumber(sites, closed = []) {
+  return Math.max(FIRST_STATION - 1, ...sites.filter((s) => s.address).map(stationNumber), ...closed.map((c) => c.number)) + 1;
+}
+
+/**
+ * Where a station goes: "<Metro>/<Neighborhood>". The metro comes from clustering; the
+ * neighborhood from what the owner typed, else from whoever already built that spot, else
+ * from the place name. `site` must have a slug and a place; `sites` are all the others.
+ */
+export function addressPrefix(site, sites, metros, hoodName = '') {
+  const all = [...sites.filter((s) => s.slug !== site.slug), site];
+  const clustered = assignMetros(all, metros);
+  const metroOf = {};
+  for (const m of clustered) for (const s of m.sites) metroOf[s] = m;
+  const mp = metroPath(metroOf[site.slug]);
+  const spot = Object.values(assignSpots(all, Object.fromEntries(Object.entries(metroOf).map(([k, v]) => [k, v.id])))).find((sp) => sp.sites.includes(site.slug));
+  const neighbor = spot && all.find((s) => s.slug !== site.slug && spot.sites.includes(s.slug) && s.address && s.address.startsWith(mp + '/'));
+  const hood = hoodName ? hoodPath(hoodName, mp) : neighbor ? neighbor.address.split('/')[1] : hoodPath(site.place.name, mp);
+  return `${mp}/${hood}`;
+}
+
+/**
+ * Gives sites without an address one (in join order, after the highest station number in use).
+ * Returns the slugs it assigned. Real sites get theirs when they open; this covers demo data.
+ */
+export function assignAddresses(sites, metroPathOf, closed = []) {
+  let n = nextStationNumber(sites, closed);
+  const missing = sites.filter((s) => !s.address).sort((a, b) => a.added.localeCompare(b.added) || a.slug.localeCompare(b.slug));
+  for (const s of missing) {
+    const mp = metroPathOf(s.slug);
+    s.address = `${mp}/${hoodPath(s.place.name, mp)}/${n++}`;
+  }
+  return missing.map((s) => s.slug);
+}
+
+// ---- spots: several sites about the same place -------------------------------------------
+// LAX, "Los Angeles", the Embarcadero: lots of people build the same place. Sites in one metro
+// that name the same place, or sit within SPOT_KM of each other, share a spot. The map draws a
+// spot as one station; the directory lists everyone who built there.
+export const SPOT_KM = 0.35;
+const placeKey = (s) => s.place.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+export function assignSpots(sites, metroOf) {
+  const parent = new Map(sites.map((s) => [s.slug, s.slug]));
+  const find = (x) => (parent.get(x) === x ? x : (parent.set(x, find(parent.get(x))), parent.get(x)));
+  const byMetro = new Map();
+  for (const s of sites) {
+    const m = metroOf[s.slug];
+    if (!byMetro.has(m)) byMetro.set(m, []);
+    byMetro.get(m).push(s);
+  }
+  for (const list of byMetro.values()) {
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j];
+      if (placeKey(a) === placeKey(b) || haversine(a.place, b.place) <= SPOT_KM) parent.set(find(a.slug), find(b.slug));
+    }
+  }
+  const groups = new Map();
+  for (const s of [...sites].sort((a, b) => a.added.localeCompare(b.added) || a.slug.localeCompare(b.slug))) {
+    const r = find(s.slug);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push(s);
+  }
+  const spots = {};
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const counts = new Map();
+    for (const s of list) counts.set(s.place.name, (counts.get(s.place.name) || 0) + 1);
+    const name = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    let id = `spot-${metroOf[list[0].slug]}-${slugify(name) || 'x'}`;
+    while (spots[id]) id += '-x';
+    spots[id] = {
+      id, name, metro: metroOf[list[0].slug],
+      lat: list.reduce((a, s) => a + s.place.lat, 0) / list.length,
+      lon: list.reduce((a, s) => a + s.place.lon, 0) / list.length,
+      sites: list.map((s) => s.slug),
+    };
+  }
+  return spots;
+}
+
+// ---- eras --------------------------------------------------------------------------------
+export const eraStart = (era) => (/^\d/.test(era || '') ? Number(era.split('-')[0]) : null);
+export function eraLabel(era) {
+  if (!era || era === 'present') return 'Present day';
+  if (era === 'live') return 'Live';
+  return era.replace('-', '–');
+}
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+/** The directory bucket an era is filed under, with a sort key (live first, then newest to oldest). */
+export function eraBucket(era, nowYear) {
+  const y = eraStart(era);
+  if (y === null) return era === 'live' ? { name: 'Live', order: 0 } : { name: 'Present Day', order: 1 };
+  if (y > nowYear) return { name: 'The Future', order: 2 };
+  if (y >= 1900) { const d = Math.floor(y / 10) * 10; return { name: `${d}s`, order: 10 + (3000 - d) }; }
+  const c = Math.floor((y - 1) / 100) + 1;
+  return { name: `${ordinal(c)} Century`, order: 5000 + (100 - c) };
+}

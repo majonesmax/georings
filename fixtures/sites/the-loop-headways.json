@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/the-loop-headways",
+  "title": "The Loop Headways",
+  "description": "Watch the whole network breathe through a day.",
+  "place": {
+    "name": "The Loop",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.881,
+    "lon": -87.633
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "webgpu",
+    "gtfs"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-11"
+}

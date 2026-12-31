@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/a-day-at-valleyfair",
+  "title": "A Day at Valleyfair",
+  "description": "The midway at night, with every light on.",
+  "place": {
+    "name": "Valleyfair",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.798,
+    "lon": -93.453
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "1999",
+  "tags": [
+    "gaussian-splats",
+    "pier"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-23"
+}

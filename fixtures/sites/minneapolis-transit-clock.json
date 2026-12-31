@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/minneapolis-transit-clock",
+  "title": "Minneapolis Transit Clock",
+  "description": "Watch the whole network breathe through a day.",
+  "place": {
+    "name": "Minneapolis",
+    "region": "Minnesota",
+    "country": "US",
+    "lat": 44.981,
+    "lon": -93.262
+  },
+  "rings": [
+    "transit",
+    "walking"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "buses",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-22"
+}

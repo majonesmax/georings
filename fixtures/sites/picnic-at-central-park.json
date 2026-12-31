@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/picnic-at-central-park",
+  "title": "Picnic at Central Park",
+  "description": "The whole park as a little diorama, with the ducks.",
+  "place": {
+    "name": "Central Park",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.779,
+    "lon": -73.969
+  },
+  "rings": [
+    "parks",
+    "walking"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "gardens"
+  ],
+  "author": {
+    "name": "Sam Lindqvist"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-10"
+}

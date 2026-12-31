@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/baldwin-hills-pattern-work",
+  "title": "Baldwin Hills Pattern Work",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "Baldwin Hills",
+    "region": "California",
+    "country": "US",
+    "lat": 34.011,
+    "lon": -118.367
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "spotting"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-09-25"
+}

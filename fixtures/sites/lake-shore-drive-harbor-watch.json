@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/lake-shore-drive-harbor-watch",
+  "title": "Lake Shore Drive Harbor Watch",
+  "description": "The tide, the fog and the boats, live.",
+  "place": {
+    "name": "Lake Shore Drive",
+    "region": "Illinois",
+    "country": "US",
+    "lat": 41.909,
+    "lon": -87.614
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "harbor"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-16"
+}

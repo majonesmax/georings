@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/seattle-waterfront-2004",
+  "title": "Seattle Waterfront, 2004",
+  "description": "My hometown as I remember it in 2004.",
+  "place": {
+    "name": "Seattle Waterfront",
+    "region": "Washington",
+    "country": "US",
+    "lat": 47.605,
+    "lon": -122.339
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "neighborhood",
+  "era": "2004",
+  "tags": [
+    "babylonjs",
+    "tides"
+  ],
+  "author": {
+    "name": "Ines M."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-03"
+}

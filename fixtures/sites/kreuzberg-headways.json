@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/kreuzberg-headways",
+  "title": "Kreuzberg Headways",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Kreuzberg",
+    "region": "Berlin",
+    "country": "DE",
+    "lat": 52.502,
+    "lon": 13.405
+  },
+  "rings": [
+    "transit",
+    "city"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Tomás R."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-12-04"
+}

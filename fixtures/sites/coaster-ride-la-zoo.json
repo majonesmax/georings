@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/coaster-ride-la-zoo",
+  "title": "Coaster Ride: LA Zoo",
+  "description": "Ride the coaster, first person, in the browser.",
+  "place": {
+    "name": "LA Zoo",
+    "region": "California",
+    "country": "US",
+    "lat": 34.148,
+    "lon": -118.286
+  },
+  "rings": [
+    "attractions"
+  ],
+  "scale": "building",
+  "era": "present",
+  "tags": [
+    "maplibre",
+    "fireworks",
+    "pier"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-31"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/lost-in-westwood",
+  "title": "Lost in Westwood",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Westwood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.06,
+    "lon": -118.45
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "2004",
+  "tags": [
+    "webgpu",
+    "first-person",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Oskar B."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-12-15"
+}

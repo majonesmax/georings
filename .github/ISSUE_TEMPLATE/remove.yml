@@ -1,0 +1,10 @@
+name: Remove a site
+description: Take a site off georings. No questions asked.
+title: "Remove: "
+labels: [removal]
+body:
+  - type: input
+    attributes: { label: Site URL or slug }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Anything else?, description: Optional. }

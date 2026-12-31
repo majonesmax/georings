@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/inglewood-departures",
+  "title": "Inglewood Departures",
+  "description": "Sit at the fence and watch the heavies come in.",
+  "place": {
+    "name": "Inglewood",
+    "region": "California",
+    "country": "US",
+    "lat": 33.957,
+    "lon": -118.356
+  },
+  "rings": [
+    "aviation"
+  ],
+  "scale": "grounds",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "atc-audio"
+  ],
+  "author": {
+    "name": "Kofi A."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-07"
+}

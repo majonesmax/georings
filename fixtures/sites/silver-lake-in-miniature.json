@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/silver-lake-in-miniature",
+  "title": "Silver Lake in Miniature",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Silver Lake",
+    "region": "California",
+    "country": "US",
+    "lat": 34.091,
+    "lon": -118.275
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "toy"
+  ],
+  "author": {
+    "name": "Marisol K."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-12"
+}

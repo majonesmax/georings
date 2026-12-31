@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.DS_Store
+.dev/
+worker/.dev.vars
+worker/.wrangler/
+worker/node_modules/
+.dist-*/
+test-results/
+*.secret

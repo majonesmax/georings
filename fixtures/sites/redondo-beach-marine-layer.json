@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/redondo-beach-marine-layer",
+  "title": "Redondo Beach Marine Layer",
+  "description": "The way it looked in 1962, before everything changed.",
+  "place": {
+    "name": "Redondo Beach",
+    "region": "California",
+    "country": "US",
+    "lat": 33.845,
+    "lon": -118.389
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "grounds",
+  "era": "1962",
+  "tags": [
+    "babylonjs",
+    "tides"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-10-15"
+}

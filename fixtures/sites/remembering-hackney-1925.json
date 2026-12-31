@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/remembering-hackney-1925",
+  "title": "Remembering Hackney (1925)",
+  "description": "A cozy city builder of the place I grew up.",
+  "place": {
+    "name": "Hackney",
+    "region": "England",
+    "country": "GB",
+    "lat": 51.551,
+    "lon": -0.06
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "1925",
+  "tags": [
+    "babylonjs",
+    "history",
+    "toy"
+  ],
+  "author": {
+    "name": "Hana S."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-01"
+}

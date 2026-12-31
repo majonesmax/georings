@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/block-by-block-west-hollywood",
+  "title": "Block by Block: West Hollywood",
+  "description": "Walk around 1948, from the storefronts to the cars.",
+  "place": {
+    "name": "West Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.093,
+    "lon": -118.359
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "city",
+  "era": "1948",
+  "tags": [
+    "maplibre",
+    "city-builder"
+  ],
+  "author": {
+    "name": "Mei Chen"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-06-28"
+}

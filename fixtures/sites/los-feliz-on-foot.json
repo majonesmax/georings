@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/los-feliz-on-foot",
+  "title": "Los Feliz on Foot",
+  "description": "A first-person stroll, built from photos and memory.",
+  "place": {
+    "name": "Los Feliz",
+    "region": "California",
+    "country": "US",
+    "lat": 34.102,
+    "lon": -118.283
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-11-18"
+}

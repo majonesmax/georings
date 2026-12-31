@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/denver-union-station-transit-clock",
+  "title": "Denver Union Station Transit Clock",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Denver Union Station",
+    "region": "Colorado",
+    "country": "US",
+    "lat": 39.749,
+    "lon": -104.995
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "gtfs"
+  ],
+  "author": {
+    "name": "Theo V."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-21"
+}

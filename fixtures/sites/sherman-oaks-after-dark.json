@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/sherman-oaks-after-dark",
+  "title": "Sherman Oaks After Dark",
+  "description": "A cozy little sim of the worst intersection in town.",
+  "place": {
+    "name": "Sherman Oaks",
+    "region": "California",
+    "country": "US",
+    "lat": 34.155,
+    "lon": -118.447
+  },
+  "rings": [
+    "driving"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "babylonjs",
+    "night-drive",
+    "traffic"
+  ],
+  "author": {
+    "name": "Noor H."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-08-16"
+}

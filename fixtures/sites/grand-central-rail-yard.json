@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/grand-central-rail-yard",
+  "title": "Grand Central Rail Yard",
+  "description": "Real-time trains threading through a model of the yard.",
+  "place": {
+    "name": "Grand Central",
+    "region": "New York",
+    "country": "US",
+    "lat": 40.751,
+    "lon": -73.979
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "maplibre",
+    "model-railway",
+    "night"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-09-07"
+}

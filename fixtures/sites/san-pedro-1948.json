@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/san-pedro-1948",
+  "title": "San Pedro, 1948",
+  "description": "The way it looked in 1948, before everything changed.",
+  "place": {
+    "name": "San Pedro",
+    "region": "California",
+    "country": "US",
+    "lat": 33.741,
+    "lon": -118.298
+  },
+  "rings": [
+    "rail"
+  ],
+  "scale": "neighborhood",
+  "era": "1948",
+  "tags": [
+    "threejs",
+    "live-trains",
+    "freight"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-07-13"
+}

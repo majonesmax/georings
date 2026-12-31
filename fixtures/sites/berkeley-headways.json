@@ -1,0 +1,28 @@
+{
+  "url": "https://example.com/demo/berkeley-headways",
+  "title": "Berkeley Headways",
+  "description": "Watch the whole network breathe through a day.",
+  "place": {
+    "name": "Berkeley",
+    "region": "California",
+    "country": "US",
+    "lat": 37.871,
+    "lon": -122.273
+  },
+  "rings": [
+    "transit"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "threejs",
+    "subway",
+    "live-data"
+  ],
+  "author": {
+    "name": "quiet_pixel"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-16"
+}

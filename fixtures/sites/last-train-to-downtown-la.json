@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/last-train-to-downtown-la",
+  "title": "Last Train to Downtown LA",
+  "description": "Buses as fireflies, updated every 30 seconds.",
+  "place": {
+    "name": "Downtown LA",
+    "region": "California",
+    "country": "US",
+    "lat": 34.036,
+    "lon": -118.251
+  },
+  "rings": [
+    "transit",
+    "city"
+  ],
+  "scale": "city",
+  "era": "live",
+  "tags": [
+    "gaussian-splats",
+    "live-data",
+    "subway"
+  ],
+  "author": {
+    "name": "devon builds"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-06-22"
+}

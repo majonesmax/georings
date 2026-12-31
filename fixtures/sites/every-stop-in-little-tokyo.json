@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/every-stop-in-little-tokyo",
+  "title": "Every Stop in Little Tokyo",
+  "description": "Rebuilt from old photos and maps of 1925.",
+  "place": {
+    "name": "Little Tokyo",
+    "region": "California",
+    "country": "US",
+    "lat": 34.051,
+    "lon": -118.246
+  },
+  "rings": [
+    "transit",
+    "walking"
+  ],
+  "scale": "city",
+  "era": "1925",
+  "tags": [
+    "babylonjs",
+    "subway",
+    "live-data"
+  ],
+  "author": {
+    "name": "Ana P."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-07-13"
+}

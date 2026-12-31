@@ -1,0 +1,24 @@
+name: Link health
+on:
+  schedule: [{ cron: "17 9 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/check-links.mjs
+      - name: Commit and redeploy if changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git diff --quiet data/health.json && exit 0
+          git config user.name "georings-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Link health $(date -u +%F)"
+          git pull --rebase --autostash && git push
+          gh workflow run deploy.yml

@@ -1,0 +1,29 @@
+{
+  "url": "https://example.com/demo/west-hollywood-in-1925",
+  "title": "West Hollywood in 1925",
+  "description": "Rebuilt from old photos and maps of 1925.",
+  "place": {
+    "name": "West Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.095,
+    "lon": -118.364
+  },
+  "rings": [
+    "city",
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "1925",
+  "tags": [
+    "gaussian-splats",
+    "history",
+    "diorama"
+  ],
+  "author": {
+    "name": "grid & grain"
+  },
+  "claimed": false,
+  "source": "demo",
+  "added": "2026-10-13"
+}

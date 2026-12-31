@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/grandma-s-kitchen-glendale",
+  "title": "Grandma's Kitchen, Glendale",
+  "description": "A cozy walkthrough of the house, rain on the windows.",
+  "place": {
+    "name": "Glendale",
+    "region": "California",
+    "country": "US",
+    "lat": 34.14,
+    "lon": -118.25
+  },
+  "rings": [
+    "home"
+  ],
+  "scale": "room",
+  "era": "present",
+  "tags": [
+    "webgpu",
+    "apartment"
+  ],
+  "author": {
+    "name": "Bea Ortiz"
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-11-20"
+}

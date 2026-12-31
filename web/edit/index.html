@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- The edit key travels in the #fragment, which browsers never send to any server or in a Referer. -->
+<meta name="referrer" content="no-referrer">
+<title>Edit your station · georings</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/dir.css">
+<link rel="stylesheet" href="/join/join.css">
+</head>
+<body class="page">
+<!--TOPBAR-->
+<main class="join">
+  <section id="editing" hidden>
+    <p class="station-addr" id="e-addr"></p>
+    <h1 id="e-title">Edit your station</h1>
+    <p class="lede">Changes go live in about a minute. Pointing the station at a different website, or adding it to the Home line, waits for a quick human check.</p>
+    <form id="edit" class="station-form" novalidate>
+      <div id="fields"></div>
+      <div class="errors" id="e-errors" role="alert" hidden></div>
+      <div class="submit-row"><button class="btn primary big" type="submit">Save changes</button><a class="btn" id="e-view">View the station</a></div>
+    </form>
+    <div id="e-done" class="done" hidden aria-live="polite"></div>
+
+    <section class="danger">
+      <h2>Your edit link</h2>
+      <p>If you think someone else has seen it, get a new one. The old link stops working straight away.</p>
+      <p><button class="btn" id="rekey" type="button">Get a new link</button></p>
+      <div id="rekey-out" hidden></div>
+      <h2>Close this station</h2>
+      <p>It leaves the directory, the map and every line within a minute. Its number is retired and never given to anyone else.</p>
+      <p><button class="btn warn" id="close" type="button">Close this station…</button></p>
+      <p id="close-confirm" hidden><b>Sure?</b> This can't be undone from here. <button class="btn warn" id="close-yes" type="button">Yes, close it</button> <button class="btn" id="close-no" type="button">Keep it</button></p>
+      <div class="errors" id="d-errors" role="alert" hidden></div>
+    </section>
+  </section>
+
+  <section id="locked">
+    <h1>Edit a station</h1>
+    <p class="lede">Your edit link opens this page with everything filled in. No link? Prove the site is yours instead: it takes about two minutes and works for stations we listed for you, too.</p>
+    <p class="trust"><b>No accounts, no emails.</b> Your site is your login. <a href="/how-it-works/">How it works →</a></p>
+
+    <form id="verify" class="station-form" novalidate>
+      <fieldset>
+        <legend><span>1</span>Which station?</legend>
+        <label class="wide">Your site's URL, or the station's address <input name="station" required placeholder="https://msp.skyarium.app or LosAngeles/Westchester/1042" spellcheck="false"></label>
+      </fieldset>
+      <div class="errors" id="v-errors" role="alert" hidden></div>
+      <div class="submit-row"><div class="cf-turnstile" data-sitekey="{{TURNSTILE_SITEKEY}}" data-theme="light" data-size="flexible"></div><button class="btn primary big" type="submit">Get my code</button></div>
+    </form>
+    <div id="v-code" class="done" hidden></div>
+
+    <section class="danger" id="report">
+      <h2>Report a station</h2>
+      <p>Your home listed without asking, something broken, something that shouldn't be here? Tell us and a person will look. For a home, we remove first and ask questions later.</p>
+      <form id="report-form" class="station-form" novalidate>
+        <label class="wide">Which station? <input name="station" required placeholder="Address, site URL or title" spellcheck="false"></label>
+        <label class="wide">What's wrong? <textarea name="reason" required maxlength="2000" rows="3"></textarea></label>
+        <div class="errors" id="r-errors" role="alert" hidden></div>
+        <div class="submit-row"><div class="cf-turnstile" data-sitekey="{{TURNSTILE_SITEKEY}}" data-theme="light" data-size="flexible"></div><button class="btn" type="submit">Send report</button></div>
+        <p class="fine">Reports become a GitHub issue in the public repo, so don't include anything private. We don't need your name or email.</p>
+      </form>
+      <div id="r-done" hidden><p><b>Thanks, it's with us.</b></p></div>
+    </section>
+  </section>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script type="module" src="/edit/edit.js"></script>
+</body>
+</html>

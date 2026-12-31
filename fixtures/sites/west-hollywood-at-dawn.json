@@ -1,0 +1,27 @@
+{
+  "url": "https://example.com/demo/west-hollywood-at-dawn",
+  "title": "West Hollywood at Dawn",
+  "description": "A walking tour that changes with the weather.",
+  "place": {
+    "name": "West Hollywood",
+    "region": "California",
+    "country": "US",
+    "lat": 34.091,
+    "lon": -118.362
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "tags": [
+    "threejs",
+    "photo-walk"
+  ],
+  "author": {
+    "name": "Priya N."
+  },
+  "claimed": true,
+  "source": "demo",
+  "added": "2026-08-31"
+}
