@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/site.schema.json",
   "url": "https://tinysfo.com",
-  "title": "Ttiny SFO",
+  "title": "Tiny SFO",
   "description": "This is a small live model of SFO. Most things (planes, trains, ATC) are live. There are lots of easter eggs... so enjoy exploring!",
   "place": {
     "name": "SFO",
