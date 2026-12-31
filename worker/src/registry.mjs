@@ -158,13 +158,15 @@ export class Registry {
     try { url = normalizeUrl(s(input.url)); } catch (e) { errors.push(`Site URL: ${e.message}`); }
     const rings = [...new Set((Array.isArray(input.rings) ? input.rings : []).filter((r) => this.ringIds.includes(r)))];
     const priv = rings.some((r) => r === 'home');
-    const inspired = input.fidelity === 'inspired';
-    const body = BODIES[input.place?.body] ? input.place.body : '';
-    // Homes to ~1 km; inspired-by places to ~10 km (they stand for a region); everything else to ~100 m.
-    const places = inspired ? 10 : priv ? 100 : 1000;
+    const imagined = input.fidelity === 'imagined';
+    // An imagined place in a world of its own has a world name and no coordinates, body or country.
+    const world = imagined ? s(input.place?.world).replace(/\s+/g, ' ').slice(0, 40) : '';
+    const body = !world && BODIES[input.place?.body] ? input.place.body : '';
+    // Homes to ~1 km; imagined places to ~10 km (they're set in a region, not at a spot); everything else to ~100 m.
+    const places = imagined ? 10 : priv ? 100 : 1000;
     const round = (n) => Math.round(n * places) / places;
     const lat = Number(input.place?.lat), lon = Number(input.place?.lon);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) errors.push('Coordinates: paste them as lat, lon, e.g. 44.885, -93.222');
+    if (!world && (!Number.isFinite(lat) || !Number.isFinite(lon))) errors.push('Coordinates: paste them as lat, lon, e.g. 44.885, -93.222');
     const tagsIn = Array.isArray(input.tags) ? input.tags : s(input.tags).split(/[,\n]+/);
     const tags = [...new Set(tagsIn.map((t) => slugify(t).slice(0, 24)).filter(Boolean))].slice(0, 8);
     const era = s(input.era).toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/\.|ad/g, '')
@@ -178,8 +180,10 @@ export class Registry {
       url,
       title: s(input.title),
       description: s(input.description).replace(/\s+/g, ' '),
-      place: { name: s(input.place?.name), ...(region && { region }), ...(country && !body && { country }), lat: round(lat), lon: round(lon), ...(body && { body }) },
-      ...(inspired && { fidelity: 'inspired' }),
+      place: world
+        ? { name: s(input.place?.name), ...(region && { region }), world }
+        : { name: s(input.place?.name), ...(region && { region }), ...(country && !body && { country }), lat: round(lat), lon: round(lon), ...(body && { body }) },
+      ...(imagined && { fidelity: 'imagined' }),
       rings,
       scale: input.scale,
       era,
@@ -281,7 +285,8 @@ export class Registry {
       // A new place (or a new neighborhood) can mean a new address. The number never changes,
       // and the old address forwards to the new one.
       let address = cur.address;
-      const placeMoved = base.place.lat !== cur.place.lat || base.place.lon !== cur.place.lon || base.place.name !== cur.place.name;
+      const placeMoved = base.place.lat !== cur.place.lat || base.place.lon !== cur.place.lon || base.place.name !== cur.place.name
+        || base.place.world !== cur.place.world || base.place.body !== cur.place.body || base.fidelity !== cur.fidelity;
       if (placeMoved || s(changes.neighborhood)) {
         const others = sites.filter((x) => x.slug !== cur.slug);
         const prefix = addressPrefix({ ...base, slug: cur.slug, added: cur.added }, others, this.metros, s(changes.neighborhood));

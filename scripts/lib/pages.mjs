@@ -1,6 +1,6 @@
 // Static directory pages: the front page, Regional and Topics trees, a page for every city,
 // neighborhood and station, line timetables, What's New and the search index.
-import { haversine, decamel, SCALES, eraLabel, eraBucket, eraStart, BODIES } from './core.mjs';
+import { haversine, decamel, SCALES, eraLabel, eraBucket, eraStart, BODIES, latOf, lonOf } from './core.mjs';
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -59,9 +59,14 @@ export function buildPages({ sites, metros, spots, rings, closed = [], dirCfg, c
   const historical = (s) => eraStart(s.era) !== null;
   // "Echo Park, 1980" for a past (or future) era; just the place for live and present day.
   const greeting = (s) => (historical(s) ? `${s.place.name}, ${eraLabel(s.era)}` : s.place.name);
-  const placeLine = (s) => [s.place.name, s.place.region, s.place.country && countryName(s.place.country), s.place.body && BODIES[s.place.body]].filter(Boolean).join(', ');
+  const placeLine = (s) => {
+    if (s.place.world) return `${s.place.name}, in the imagined world of ${s.place.world}`;
+    const where = [s.place.region, s.place.country && countryName(s.place.country), s.place.body && BODIES[s.place.body]].filter(Boolean).join(', ');
+    if (s.fidelity === 'imagined') return `${s.place.name}, an imagined place${where ? ` set in ${where}` : ''}`;
+    return [s.place.name, where].filter(Boolean).join(', ');
+  };
   const eraTag = (s) => (s.era === 'live' ? '<span class="era live">Live</span>' : historical(s) ? `<span class="era">${esc(eraLabel(s.era))}</span>` : '')
-    + (s.fidelity === 'inspired' ? '<span class="era inspired" title="Not a real spot: inspired by a real place">Inspired</span>' : '');
+    + (s.fidelity === 'imagined' ? '<span class="era imagined" title="An invented place, not a real one">Imagined</span>' : '');
 
   // ---- the category tree ------------------------------------------------------------
   const nodes = [];
@@ -83,11 +88,13 @@ export function buildPages({ sites, metros, spots, rings, closed = [], dirCfg, c
   // Regional › Continent › Country › Region › City › Neighborhood
   for (const m of metros) {
     const members = m.sites.map((s) => S[s]);
-    m.country = mode(members.map((s) => s.place.country).filter(Boolean)) || '';
-    m.region = mode(members.filter((s) => s.place.country === m.country).map((s) => s.place.region).filter(Boolean)) || '';
+    // From the stations themselves; for a curated city, its own country and region when they don't say.
+    m.country = mode(members.map((s) => s.place.country).filter(Boolean)) || m.country || '';
+    m.region = mode(members.filter((s) => s.place.country === m.country).map((s) => s.place.region).filter(Boolean)) || m.region || '';
     // Off Earth: Regional › Off-world › Mars, and the body is its own metro.
-    let at = m.body ? child(regional, 'Off-world', { order: 1, blurb: 'Real places that aren\'t on Earth: the Moon, Mars and beyond.' }) : child(child(regional, continentOf(m.country)), countryName(m.country));
-    if (!m.body && m.region && m.region !== m.name) at = child(at, m.region);
+    let at = m.world ? child(regional, 'Other Worlds', { order: 2, blurb: 'Imagined places in worlds of their own, with no spot on Earth.' })
+      : m.body ? child(regional, 'Off-world', { order: 1, blurb: 'Real places that aren\'t on Earth: the Moon, Mars and beyond.' }) : child(child(regional, continentOf(m.country)), countryName(m.country));
+    if (!m.body && !m.world && m.region && m.region !== m.name) at = child(at, m.region);
     m.node = node(m.name, `/${m.path}/`, at, { kind: 'metro', metro: m });
     addSites(m.node, m.sites);
     const hoods = new Map();
@@ -100,8 +107,8 @@ export function buildPages({ sites, metros, spots, rings, closed = [], dirCfg, c
       const hp = key.split('/')[1];
       const name = mode(list.map((s) => s.place.name).filter((n) => n.replace(/[^A-Za-z0-9]/g, '').toLowerCase() === hp.toLowerCase())) || decamel(hp);
       const h = node(name, `/${key}/`, m.node, { kind: 'hood', metro: m });
-      h.lat = list.reduce((a, s) => a + s.place.lat, 0) / list.length;
-      h.lon = list.reduce((a, s) => a + s.place.lon, 0) / list.length;
+      h.lat = list.reduce((a, s) => a + latOf(s.place), 0) / list.length;
+      h.lon = list.reduce((a, s) => a + lonOf(s.place), 0) / list.length;
       addSites(h, list.map((s) => s.slug));
       for (const s of list) s.hood = h;
     }
@@ -227,7 +234,8 @@ ${n.blurb ? `<p class="blurb">${esc(n.blurb)}</p>` : ''}`;
     const lines = rings.filter((r) => r.all.some((s) => S[s].metro === m.id));
     const body = `${trail(n)}
 <header class="cat-head"><h1>${esc(m.name)}</h1><span class="count">${plural(list.length, 'station')} in ${plural(n.children.length, 'neighborhood')}</span></header>
-<p class="line-actions">${lines.map((r) => `<a class="line-chip${r.kind === 'loop' ? ' loop' : ''}" style="--c:${r.color}" href="/lines/${r.id}/#${m.id}"><i></i>${esc(lineName(r))} <span>${r.all.filter((s) => S[s].metro === m.id).length}</span></a>`).join('')}<a href="/map/?m=${m.id}">See ${esc(m.name)} on the map →</a></p>
+${m.world ? `<p class="blurb">An imagined world. Everything here was invented by the people who built it.</p>` : m.imagined ? `<p class="blurb">An imagined place${m.region || m.country ? ` set in ${esc([m.region, m.country && countryName(m.country)].filter(Boolean).join(', '))}` : ''}. It doesn't exist; people built it anyway.</p>` : ''}
+<p class="line-actions">${lines.map((r) => `<a class="line-chip${r.kind === 'loop' ? ' loop' : ''}" style="--c:${r.color}" href="/lines/${r.id}/#${m.id}"><i></i>${esc(lineName(r))} <span>${r.all.filter((s) => S[s].metro === m.id).length}</span></a>`).join('')}${m.body || m.world ? '' : `<a href="/map/?m=${m.id}">See ${esc(m.name)} on the map →</a>`}</p>
 <section class="subcats"><h2>Neighborhoods</h2>${cols(subcats(n).sort((a, b) => a.name.localeCompare(b.name)))}</section>
 ${listing(n, list)}`;
     write(`${m.path}/index.html`, page({ title: `${m.name} · georings`, description: `${plural(list.length, 'place')} people built in ${m.name}.`, body }));
@@ -342,10 +350,10 @@ ${near.length ? `<section class="subcats"><h2>Nearby neighborhoods</h2>${cols(ne
     <h1>${esc(s.title)}</h1>
     <p class="station-desc">${esc(s.description)}</p>
     ${s.status === 'dormant' ? '<p class="warn">This site has looked offline lately, so the lines skip it until it comes back.</p>' : ''}
-    <p class="station-actions"><a class="pill solid" href="${esc(s.url)}">Visit the site ↗</a>${s.place.body ? '' : `<a class="pill" href="/map/#${s.slug}">See it on the map</a>`}</p>
+    <p class="station-actions"><a class="pill solid" href="${esc(s.url)}">Visit the site ↗</a>${s.place.body || s.place.world ? '' : `<a class="pill" href="/map/#${s.slug}">See it on the map</a>`}</p>
     <dl class="station-facts">
       <dt>Built by</dt><dd>${author}${s.claimed ? '' : ' <span class="unclaimed">listed by georings · <a href="/join/">is this yours?</a></span>'}</dd>
-      <dt>Place</dt><dd>${s.fidelity === 'inspired' ? 'Inspired by ' : ''}${esc(placeLine(s))}${s.rings.includes('home') ? ' <span class="unclaimed">· a home, shown at neighborhood level</span>' : ''}${s.fidelity === 'inspired' ? ' <span class="unclaimed">· not a real spot, placed loosely</span>' : ''}</dd>
+      <dt>Place</dt><dd>${esc(placeLine(s))}${s.rings.includes('home') ? ' <span class="unclaimed">· a home, shown at neighborhood level</span>' : ''}${s.fidelity === 'imagined' && !s.place.world ? ' <span class="unclaimed">· placed loosely, about 10 km</span>' : ''}</dd>
       ${s.scale ? `<dt>Size</dt><dd><a href="${bySize.href}${seg(SCALE_NAMES[s.scale])}/">${SCALE_ONE[s.scale]}</a></dd>` : ''}
       <dt>When</dt><dd><a href="${byEra.href}${seg(eraBucket(s.era, nowYear).name)}/">${esc(eraLabel(s.era))}</a>${s.era === 'live' ? ' <span class="unclaimed">· real-time data</span>' : ''}</dd>
       <dt>Opened</dt><dd>${fmtDate(s.added)}</dd>
@@ -455,7 +463,7 @@ ${byDay.map((g) => `<section class="listing"><h2>${fmtDate(g.d)} <span>${plural(
       cats: nodes.filter((n) => n.parent && n.sites.size).map((n) => [n.name, crumbsOf(n).slice(1, -1).map((c) => c.name).join(' › '), n.href, n.sites.size]),
       sites: sites.map((s) => ({
         t: s.title, d: s.description, a: s.address, p: s.place.name, h: s.hood.name, m: s.metro, r: s.region || [s.place.region, s.place.country].filter(Boolean).join(' '),
-        l: s.lines, g: s.tags.map(tagLabel), e: historical(s) ? `${eraLabel(s.era)} ${eraBucket(s.era, nowYear).name}` : eraLabel(s.era), z: s.scale ? `${SCALE_ONE[s.scale]} ${SCALE_NAMES[s.scale]}` : '', y: s.era, by: s.author.name, u: s.url, n: isNew(s) ? 1 : 0, x: s.status === 'dormant' ? 1 : 0,
+        l: s.lines, g: s.tags.map(tagLabel), e: historical(s) ? `${eraLabel(s.era)} ${eraBucket(s.era, nowYear).name}` : eraLabel(s.era), z: s.scale ? `${SCALE_ONE[s.scale]} ${SCALE_NAMES[s.scale]}` : '', y: s.era, by: s.author.name, u: s.url, n: isNew(s) ? 1 : 0, x: s.status === 'dormant' ? 1 : 0, f: s.fidelity === 'imagined' ? 1 : 0,
       })),
     };
     write('data/search.json', JSON.stringify(index));

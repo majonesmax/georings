@@ -62,8 +62,10 @@ async function run() {
     .sort((a, b) => b.s - a.s || a.x.t.localeCompare(b.x.t));
 
   const dots = (x) => `<span class="dots">${x.l.map((l) => `<i class="${R[l][2] === 'loop' ? 'loop' : ''}" style="--c:${R[l][1]}" title="${esc(R[l][0])}"></i>`).join('')}</span>`;
+  const yr = (y) => (/BC$/.test(y) ? y.replace(/BC$/, ' BC') : +y < 1000 ? `AD ${y}` : y);
+  const eraText = (e) => e.split('-').map(yr).join('–');
   const entry = (x) => `<li class="entry${x.x ? ' dormant' : ''}">
-    <div class="e-head"><a class="e-title" href="${esc(x.u)}">${mark(x.t)}</a>${x.y === 'live' ? '<span class="era live">Live</span>' : /^\d/.test(x.y) ? `<span class="era">${esc(x.y.replace('-', '–'))}</span>` : ''}${x.n ? '<span class="new">New!</span>' : ''}${dots(x)}</div>
+    <div class="e-head"><a class="e-title" href="${esc(x.u)}">${mark(x.t)}</a>${x.y === 'live' ? '<span class="era live">Live</span>' : /^\d/.test(x.y) ? `<span class="era">${esc(eraText(x.y))}</span>` : ''}${x.f ? '<span class="era imagined">Imagined</span>' : ''}${x.n ? '<span class="new">New!</span>' : ''}${dots(x)}</div>
     <p class="e-desc">${mark(x.d)}</p>
     <p class="e-meta"><a class="e-addr" href="/${esc(x.a)}/">${location.host}/${esc(x.a)}</a><span>${mark(x.p)}, ${esc(idx.metros[x.m])}</span><span>by ${mark(x.by)}</span></p>
   </li>`;

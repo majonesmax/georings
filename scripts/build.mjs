@@ -6,8 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   ROOT, THUMBS_DIR, readJSON, loadConfig, loadRings, loadMetros, loadSites, loadHealth,
-  validateAll, isDormant, tour, assignMetros, routeLine, assignAddresses, metroPath, stationNumber, assignSpots, loadClosed,
-} from './lib/core.mjs';
+  validateAll, isDormant, tour, assignMetros, routeLine, assignAddresses, metroPath, stationNumber, assignSpots, loadClosed, latOf, lonOf } from './lib/core.mjs';
 import { buildPages, topbar } from './lib/pages.mjs';
 
 const demo = process.argv.includes('--demo');
@@ -41,10 +40,10 @@ const metros = assignMetros(sites, loadMetros()).map((m) => {
   const members = m.sites.map((s) => bySlug[s]);
   // Auto metros sit at their centroid; curated ones keep their configured centre.
   if (m.auto) {
-    m.lat = members.reduce((a, s) => a + s.place.lat, 0) / members.length;
-    m.lon = members.reduce((a, s) => a + s.place.lon, 0) / members.length;
+    m.lat = members.reduce((a, s) => a + latOf(s.place), 0) / members.length;
+    m.lon = members.reduce((a, s) => a + lonOf(s.place), 0) / members.length;
   }
-  return { id: m.id, name: m.name, code: m.code, path: metroPath(m), lat: m.lat, lon: m.lon, ...(m.body && { body: m.body }), sites: m.sites, loop: null };
+  return { id: m.id, name: m.name, code: m.code, path: metroPath(m), lat: m.lat, lon: m.lon, ...(m.body && { body: m.body }), ...(m.country && { country: m.country }), ...(m.region && { region: m.region }), ...(m.imagined && { imagined: true }), ...(m.world && { world: m.world }), sites: m.sites, loop: null };
 });
 const metrosById = Object.fromEntries(metros.map((m) => [m.id, m]));
 const metroOf = {};
@@ -90,7 +89,7 @@ const outSites = sites.map((s) => {
     rings: s.rings,
     scale: s.scale || null,
     era: s.era || 'present',
-    ...(s.fidelity === 'inspired' && { fidelity: 'inspired' }),
+    ...(s.fidelity === 'imagined' && { fidelity: 'imagined' }),
     lines: loop ? [...s.rings, loop] : s.rings,
     tags: s.tags || [],
     author: s.author,

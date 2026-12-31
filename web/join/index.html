@@ -18,6 +18,7 @@
 <main class="join">
   <h1>Open a station</h1>
   <p class="lede">Built a little world about a real place? A flight tracker over your airport, a train sim of your commute, your childhood bedroom, the park down the street, your hometown the way it looked in 1980? Open a station for it. Every site is a station on one or more lines, with a permanent address in the directory, like <code>{{DOMAIN}}/LosAngeles/Westchester/1042</code>, and neighbors nearby. Someone riding the Rail Line through your town lands on yours.</p>
+  <p class="lede">Made up your own place? A city for your racing game, a town on a world of your own? Those are welcome too, marked as imagined.</p>
   <p class="lede">Someone already built your airport? Build it anyway. Lots of people make the same place, and everyone who builds a spot shares its station on the map.</p>
 
   <p class="trust"><b>No accounts. No emails. Your site is your login.</b> Everything you type here is published, so the form asks for nothing private. <a href="/how-it-works/">How it works, and what we keep →</a></p>
@@ -26,7 +27,8 @@
     <div id="fields"></div>
     <fieldset>
       <legend><span>5</span>House rules</legend>
-      <label class="check wide"><input type="checkbox" name="rule-place" required> It's about a real place, free to visit, and doesn't need a login.</label>
+      <label class="check wide"><input type="checkbox" name="rule-place" required> It's about a place, real or imagined, it's free to visit, and it doesn't need a login.</label>
+      <label class="check wide" id="rule-imagined" hidden><input type="checkbox" name="rule-imagined"> Because it's imagined: I invented it. It isn't a copy of a place from an existing game, film or book.</label>
       <label class="check wide" id="rule-home" hidden><input type="checkbox" name="rule-home"> Because it's on the Home line: it's my own home, or a public or historic one.</label>
     </fieldset>
     <div class="errors" id="errors" role="alert" hidden></div>
@@ -64,6 +66,7 @@
     <h2>House rules</h2>
     <ul>
       <li>Sites about a real place, at any size and in any era: a room, a house, a park, a theme park, a neighborhood, a city, a coastline. Today, live, or years ago.</li>
+      <li>Imagined places are welcome when they're yours: a city you invented, set in a real region or a world of its own. They're always marked as imagined, and never folded into a real city.</li>
       <li>Homes: only your own, or a public or historic one. Home sites are filed at neighborhood level (about 1 km), never a street address.</li>
       <li>Free to visit, no login wall, works on a normal laptop.</li>
       <li>Sites that go offline for about three weeks are skipped in ring hops until they come back.</li>

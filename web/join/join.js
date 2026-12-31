@@ -13,6 +13,9 @@ function homeRule() {
   const home = !!form.querySelector('input[name="rings"][value="home"]:checked');
   $('rule-home').hidden = !home;
   form.elements['rule-home'].required = home;
+  const imagined = !!form.querySelector('input[name="fidelity"][value="imagined"]:checked');
+  $('rule-imagined').hidden = !imagined;
+  form.elements['rule-imagined'].required = imagined;
 }
 form.addEventListener('change', homeRule);
 homeRule();

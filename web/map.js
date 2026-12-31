@@ -6,10 +6,10 @@
 const DATA = JSON.parse(document.getElementById('georings-data').textContent);
 // This map is Earth. Off-world stations (the Moon, Mars) live in the directory under Regional › Off-world.
 {
-  const away = new Set(DATA.sites.filter((s) => s.place.body).map((s) => s.slug));
+  const away = new Set(DATA.sites.filter((s) => s.place.body || s.place.world).map((s) => s.slug));
   if (away.size) {
     DATA.sites = DATA.sites.filter((s) => !away.has(s.slug));
-    DATA.metros = DATA.metros.filter((m) => !m.body);
+    DATA.metros = DATA.metros.filter((m) => !m.body && !m.world);
     for (const r of DATA.rings) { r.all = r.all.filter((s) => !away.has(s)); r.members = r.members.filter((s) => !away.has(s)); }
     for (const id of Object.keys(DATA.spots || {})) if (DATA.spots[id].sites.some((s) => away.has(s))) delete DATA.spots[id];
   }
@@ -291,11 +291,11 @@ function render() {
     const color = hl && inf.lines.includes(hl) ? R[hl].color : R[inf.type?.[0] || inf.lines[0]]?.color || '#1b1d22';
     let g = `<g class="station${dim}" data-id="${esc(nd.id)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${inf.r + 9}" fill="transparent"/>`;
     if (sel) g += `<circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="${inf.r + 6}" stroke="${hl ? R[hl].color : '#1b1d22'}"/>`;
-    // Dormant: dashed. Inspired-by (not a real spot): dotted, like a planned station on a transit map.
+    // Dormant: dashed. Imagined: dotted, like a planned station on a transit map.
     const dashed = nd.kind === 'site' && nd.sites.every((s) => s.status === 'dormant') ? ' stroke-dasharray="3 3"'
-      : nd.kind === 'site' && nd.sites.every((s) => s.fidelity === 'inspired') ? ' stroke-dasharray="0.5 3" stroke-linecap="round"' : '';
+      : (nd.kind === 'site' && nd.sites.every((s) => s.fidelity === 'imagined')) || (nd.kind === 'hub' && nd.metro.imagined) ? ' stroke-dasharray="0.5 3" stroke-linecap="round"' : '';
     if (nd.kind === 'hub') {
-      g += `<circle class="dot" cx="${f1(x)}" cy="${f1(y)}" r="${f1(inf.r)}" fill="#fff" stroke="#1b1d22" stroke-width="${nd.metro.loop ? 5 : 3.5}"/>`;
+      g += `<circle class="dot" cx="${f1(x)}" cy="${f1(y)}" r="${f1(inf.r)}" fill="#fff" stroke="#1b1d22" stroke-width="${nd.metro.loop ? 5 : 3.5}"${dashed}/>`;
       if (nd.metro.loop) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(inf.r - 6)}" fill="none" stroke="#1b1d22" stroke-width="1.5"/>`;
     } else if (inf.shared) {
       g += `<circle class="dot" cx="${f1(x)}" cy="${f1(y)}" r="${f1(inf.r)}" fill="#fff" stroke="${inf.type.length >= 2 ? '#1b1d22' : color}" stroke-width="3.5"${dashed}/>`;

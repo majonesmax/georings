@@ -184,14 +184,30 @@ test('a cold start with many sites reads one tarball', async () => {
   assert.ok(calls <= 4, `expected ref + commit + tree + tarball, got ${calls} requests`);
 });
 
-test('inspired places, off-world places and BC eras', async () => {
+test('imagined places, off-world places and BC eras', async () => {
   const { reg, fake } = setup();
-  const a = await reg.call('submit', input({ url: 'https://example.org/retreat', title: 'Antarctic Retreat', fidelity: 'inspired',
-    place: { name: 'Antarctica', lat: -75.25123, lon: 0.07123 }, scale: 'building', era: '' }));
-  const retreat = JSON.parse(fake.fileAt('sites/antarctic-retreat.json'));
-  assert.equal(retreat.fidelity, 'inspired');
-  assert.deepEqual([retreat.place.lat, retreat.place.lon], [-75.3, 0.1]); // ~10 km
-  assert.match(a.address, /^Antarctica\/\w+\/\d+$/);
+  // Set in a real region: its own city, never folded into a real one, placed to ~10 km.
+  const v = await reg.call('submit', input({ url: 'https://example.org/vice', title: 'Vice City Racer', fidelity: 'imagined',
+    place: { name: 'Vice City', region: 'Florida', country: 'US', lat: 25.77612, lon: -80.19123 }, neighborhood: 'Ocean Beach', rings: ['driving'], scale: 'city' }));
+  const vice = JSON.parse(fake.fileAt('sites/vice-city-racer.json'));
+  assert.equal(vice.fidelity, 'imagined');
+  assert.deepEqual([vice.place.lat, vice.place.lon], [25.8, -80.2]);
+  assert.equal(v.address.split('/').slice(0, 2).join('/'), 'ViceCity/OceanBeach');
+
+  // A world of its own: no coordinates, the world is the city.
+  const w = await reg.call('submit', input({ url: 'https://example.org/sky', title: 'Skyport', fidelity: 'imagined',
+    place: { name: 'Skyport', world: 'Aetheria', country: 'US', lat: '', lon: '' }, scale: 'city' }));
+  const sky = JSON.parse(fake.fileAt('sites/skyport.json'));
+  assert.deepEqual(sky.place, { name: 'Skyport', world: 'Aetheria' });
+  assert.equal(w.address.split('/').slice(0, 2).join('/'), 'Aetheria/Skyport');
+  // A second place in the same world shares its city, and doesn't merge into the first one's spot.
+  const w2 = await reg.call('submit', input({ url: 'https://example.org/sky2', title: 'The Low Docks', fidelity: 'imagined',
+    place: { name: 'Low Docks', world: 'aetheria' }, scale: 'neighborhood' }));
+  assert.equal(w2.address.split('/').slice(0, 2).join('/'), 'Aetheria/LowDocks');
+
+  // A world without being imagined is refused.
+  const plain = reg.normalize(input({ place: { name: 'X', world: 'Aetheria', lat: 1, lon: 1 } }));
+  assert.equal(plain.place.world, undefined);
 
   const m = await reg.call('submit', input({ url: 'https://example.org/jezero', title: 'Jezero Crater', rings: ['walking'],
     place: { name: 'Jezero Crater', country: 'US', lat: 18.4447, lon: 77.4508, body: 'mars' }, scale: 'grounds' }));

@@ -41,18 +41,23 @@ export const SCALES = ['room', 'building', 'grounds', 'neighborhood', 'city', 'r
 export const ERA_RE = /^(live|present|\d{1,4}(?:BC)?(?:-\d{1,4}(?:BC)?)?)$/;
 /** A year token as a number on one timeline: "48BC" is -48, "1980" is 1980. */
 export const yearOf = (t) => (/BC$/.test(t) ? -parseInt(t, 10) : parseInt(t, 10));
-// How true to life it is. "real" (the default): a real place, placed where it is. "inspired": not a real
-// spot but inspired by a real place, like a cozy Antarctic retreat; placed loosely, at about 10 km.
-export const FIDELITIES = ['real', 'inspired'];
-export const isInspired = (site) => site.fidelity === 'inspired';
+// How true to life it is. "real" (the default): a real place, placed where it is. "imagined": a place someone
+// invented, with its own name. Either set in a real region (Vice City, set in Florida), placed loosely at about
+// 10 km and never folded into a real city; or in a world of its own (place.world), with no spot on Earth at all.
+export const FIDELITIES = ['real', 'imagined'];
+export const isImagined = (site) => site.fidelity === 'imagined';
 // Real places that aren't on Earth. Coordinates are on that body; they never share a map, metro or spot with Earth.
 export const BODIES = { moon: 'The Moon', mars: 'Mars' };
-export const bodyOf = (p) => p?.body || 'earth';
+// Which world a place is on: Earth, a real body, or an imagined world. Places on different worlds are never near.
+export const bodyOf = (p) => p?.body || (p?.world ? `world:${p.world.toLowerCase()}` : 'earth');
+// Places in an imagined world may have no coordinates; they sit at 0, 0 of their own world.
+export const latOf = (p) => p.lat ?? 0;
+export const lonOf = (p) => p.lon ?? 0;
 // Sites on these lines are someone's home: coordinates are kept to 2 decimals (about 1 km).
 export const PRIVATE_RINGS = ['home'];
 export const isPrivate = (site) => (site.rings || []).some((r) => PRIVATE_RINGS.includes(r));
 const decimals = (n) => (String(n).split('.')[1] || '').length;
-const PLACE_KEYS = new Set(['name', 'region', 'country', 'lat', 'lon', 'body']);
+const PLACE_KEYS = new Set(['name', 'region', 'country', 'lat', 'lon', 'body', 'world']);
 
 const str = (v, min, max) => typeof v === 'string' && v.trim().length >= min && v.length <= max;
 
@@ -78,8 +83,14 @@ export function validateSite(site, ringIds) {
     if (!str(p.name, 1, 80)) e.push('place.name is required, at most 80 characters');
     if (p.region !== undefined && !str(p.region, 1, 60)) e.push('place.region must be at most 60 characters');
     if (p.country !== undefined && !/^[A-Z]{2}$/.test(p.country)) e.push('place.country must be a 2-letter code like US');
-    if (typeof p.lat !== 'number' || p.lat < -90 || p.lat > 90) e.push('place.lat must be a number between -90 and 90');
-    if (typeof p.lon !== 'number' || p.lon < -180 || p.lon > 180) e.push('place.lon must be a number between -180 and 180');
+    const unpinned = p.world !== undefined && p.lat === undefined && p.lon === undefined; // an imagined world needs no coordinates
+    if (!unpinned && (typeof p.lat !== 'number' || p.lat < -90 || p.lat > 90)) e.push('place.lat must be a number between -90 and 90');
+    if (!unpinned && (typeof p.lon !== 'number' || p.lon < -180 || p.lon > 180)) e.push('place.lon must be a number between -180 and 180');
+    if (p.world !== undefined) {
+      if (!str(p.world, 1, 40)) e.push('place.world must be a name, at most 40 characters');
+      if (site.fidelity !== 'imagined') e.push('place.world is only for imagined places');
+      if (p.body !== undefined || p.country !== undefined) e.push('a place in an imagined world has no body or country');
+    }
     if (p.body !== undefined && !BODIES[p.body]) e.push(`place.body must be one of ${Object.keys(BODIES).join(', ')} (leave it out for Earth)`);
     if (p.body !== undefined && p.country !== undefined) e.push('place.country is only for places on Earth');
   }
@@ -114,7 +125,7 @@ export function validateSite(site, ringIds) {
     else if (/-/.test(site.era) && yearOf(site.era.split('-')[0]) > yearOf(site.era.split('-')[1])) e.push('era range must run from earlier to later');
   }
   if (site.fidelity !== undefined && !FIDELITIES.includes(site.fidelity)) e.push(`fidelity must be one of ${FIDELITIES.join(', ')}`);
-  if (p && isInspired(site) && (decimals(p.lat) > 1 || decimals(p.lon) > 1)) e.push('inspired places keep coordinates to 1 decimal (about 10 km): they stand for a region, not a spot');
+  if (p && isImagined(site) && p.lat !== undefined && (decimals(p.lat) > 1 || decimals(p.lon) > 1)) e.push('imagined places keep coordinates to 1 decimal (about 10 km): they are set in a region, not at a spot');
   if (p && isPrivate(site) && (decimals(p.lat) > 2 || decimals(p.lon) > 2)) e.push('home sites keep coordinates to 2 decimals (about 1 km), for privacy');
   if (site.address !== undefined && !ADDRESS_RE.test(site.address)) e.push('address must look like LosAngeles/Westchester/1042');
   if (site.editKey !== undefined && !EDIT_KEY_RE.test(site.editKey)) e.push('editKey must be sha256: followed by 64 hex digits');
@@ -154,6 +165,8 @@ export const isDormant = (health, slug, threshold) => (health[slug]?.failures ||
 export function haversine(a, b) {
   // Different worlds are never near each other. Big but finite, so tours and sorts stay well-behaved.
   if (bodyOf(a) !== bodyOf(b)) return 1e6;
+  a = { lat: latOf(a), lon: lonOf(a) };
+  b = { lat: latOf(b), lon: lonOf(b) };
   const r = Math.PI / 180;
   const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
     Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
@@ -212,9 +225,21 @@ export function assignMetros(sites, curated) {
   for (const s of [...sites].sort((a, b) => a.slug.localeCompare(b.slug))) {
     let best = null;
     let bd = Infinity;
-    for (const m of metros) {
+    for (const m of isImagined(s) ? [] : metros) {
       const d = haversine(s.place, m);
       if (d <= m.radiusKm && d < bd) { best = m; bd = d; }
+    }
+    if (isImagined(s)) {
+      // An imagined place is its own city, never folded into a real one: Vice City stays Vice City, even beside Miami.
+      // In a world of its own, the world is the city: Aetheria/Skyport/1050.
+      const name = s.place.world || s.place.name;
+      const id = `${s.place.world ? 'world' : 'imagined'}-${slugify(name)}`;
+      best = auto.find((m) => m.id === id);
+      if (!best) {
+        let path = camel(name);
+        while (metros.some((m) => metroPath(m) === path) || auto.some((m) => m.path === path)) path += 'Imagined';
+        auto.push((best = { id, name, path, code: (name.match(/\b[A-Z]/g) || [name[0]]).join('').slice(0, 3).toUpperCase(), lat: latOf(s.place), lon: lonOf(s.place), sites: [], auto: true, imagined: true, ...(s.place.world && { world: s.place.world }) }));
+      }
     }
     if (!best && s.place.body) {
       // Off Earth, the whole body is one metro: Mars/JezeroCrater/1042.
@@ -223,7 +248,7 @@ export function assignMetros(sites, curated) {
       if (!best) auto.push((best = { id, name: BODIES[id], path: camel(id), code: id.slice(0, 3).toUpperCase(), lat: s.place.lat, lon: s.place.lon, body: id, sites: [], auto: true }));
     }
     if (!best) {
-      best = auto.find((m) => !m.body && haversine(s.place, m) <= 60);
+      best = auto.find((m) => !m.body && !m.imagined && haversine(s.place, m) <= 60);
       if (!best) {
         const name = s.place.name;
         best = { id: slugify(name), name, code: (name.match(/\b[A-Z]/g) || [name[0]]).join('').slice(0, 3).toUpperCase(), lat: s.place.lat, lon: s.place.lon, sites: [], auto: true };
@@ -384,7 +409,9 @@ export function assignSpots(sites, metroOf) {
   for (const list of byMetro.values()) {
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
       const a = list[i], b = list[j];
-      if (placeKey(a) === placeKey(b) || haversine(a.place, b.place) <= SPOT_KM) parent.set(find(a.slug), find(b.slug));
+      // Without coordinates (an imagined world), only the same place name makes a spot.
+      const pinned = a.place.lat !== undefined && b.place.lat !== undefined;
+      if (placeKey(a) === placeKey(b) || (pinned && haversine(a.place, b.place) <= SPOT_KM)) parent.set(find(a.slug), find(b.slug));
     }
   }
   const groups = new Map();
@@ -403,8 +430,8 @@ export function assignSpots(sites, metroOf) {
     while (spots[id]) id += '-x';
     spots[id] = {
       id, name, metro: metroOf[list[0].slug],
-      lat: list.reduce((a, s) => a + s.place.lat, 0) / list.length,
-      lon: list.reduce((a, s) => a + s.place.lon, 0) / list.length,
+      lat: list.reduce((a, s) => a + latOf(s.place), 0) / list.length,
+      lon: list.reduce((a, s) => a + lonOf(s.place), 0) / list.length,
       sites: list.map((s) => s.slug),
     };
   }
