@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://london.cityinmotion.app/live",
+  "title": "London Live 3D",
+  "description": "London in 3D with live movement.",
+  "place": {
+    "name": "London",
+    "region": "England",
+    "country": "GB",
+    "lat": 51.507,
+    "lon": -0.128
+  },
+  "rings": [
+    "transit",
+    "city"
+  ],
+  "scale": "city",
+  "era": "live",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "London/Central/1006",
+  "added": "2026-12-31"
+}

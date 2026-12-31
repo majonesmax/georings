@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://bike-edmonton.pages.dev",
+  "title": "Ride a Bike Through Edmonton",
+  "description": "Fly over Edmonton, land on a bike and ride anywhere, right in your browser.",
+  "place": {
+    "name": "Edmonton",
+    "region": "Alberta",
+    "country": "CA",
+    "lat": 53.546,
+    "lon": -113.494
+  },
+  "rings": [
+    "cycling",
+    "city"
+  ],
+  "scale": "city",
+  "era": "present",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "Edmonton/Central/1008",
+  "added": "2026-12-31"
+}

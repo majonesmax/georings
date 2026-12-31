@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://omaha-beach.threenative.com",
+  "title": "Omaha Beach",
+  "description": "Omaha Beach in Normandy on D-Day, June 1944.",
+  "place": {
+    "name": "Omaha Beach",
+    "region": "Normandy",
+    "country": "FR",
+    "lat": 49.369,
+    "lon": -0.873
+  },
+  "rings": [
+    "walking"
+  ],
+  "scale": "grounds",
+  "era": "1944",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "OmahaBeach/Central/1009",
+  "added": "2026-12-31"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://sierra-cement.jimmyjxu.workers.dev",
+  "title": "Sierra Cement",
+  "description": "Palisades Tahoe ski resort in 3D.",
+  "place": {
+    "name": "Palisades Tahoe",
+    "region": "California",
+    "country": "US",
+    "lat": 39.197,
+    "lon": -120.235
+  },
+  "rings": [
+    "parks",
+    "attractions"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "PalisadesTahoe/Central/1007",
+  "added": "2026-12-31"
+}

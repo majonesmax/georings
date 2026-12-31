@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://real-tour-korea.vercel.app",
+  "title": "Real Tour: Korea by Bike",
+  "description": "Ride Korea's cross-country bike path, from the Han River to the coast.",
+  "place": {
+    "name": "Korea",
+    "country": "KR",
+    "lat": 37.529,
+    "lon": 126.934
+  },
+  "rings": [
+    "cycling"
+  ],
+  "scale": "region",
+  "era": "present",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "Korea/Central/1005",
+  "added": "2026-12-31"
+}

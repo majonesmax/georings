@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://tofino-coast.pages.dev",
+  "title": "Tofino",
+  "description": "Walk, surf, paddle, ride and skate an impression of Tofino, where the forest meets the sea on Vancouver Island.",
+  "place": {
+    "name": "Tofino",
+    "region": "British Columbia",
+    "country": "CA",
+    "lat": 49.153,
+    "lon": -125.907
+  },
+  "rings": [
+    "walking",
+    "maritime"
+  ],
+  "scale": "city",
+  "era": "present",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "Tofino/Central/1004",
+  "added": "2026-12-31"
+}

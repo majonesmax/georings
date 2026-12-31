@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://master-pigeon.pages.dev",
+  "title": "Pigeon, La Défense",
+  "description": "Tonight, you're the pigeon. A free browser game among the towers of La Défense.",
+  "place": {
+    "name": "La Défense",
+    "region": "Île-de-France",
+    "country": "FR",
+    "lat": 48.892,
+    "lon": 2.236
+  },
+  "rings": [
+    "city"
+  ],
+  "scale": "neighborhood",
+  "era": "present",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "LaDefense/Central/1012",
+  "added": "2026-12-31"
+}

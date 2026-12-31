@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://gokaptai.com",
+  "title": "GO Kaptai",
+  "description": "A free 3D boat game on Kaptai Lake: sail with friends, race, carry ferry fares, hunt pearls and face pirates.",
+  "place": {
+    "name": "Kaptai Lake",
+    "region": "Rangamati",
+    "country": "BD",
+    "lat": 22.6,
+    "lon": 92.2
+  },
+  "rings": [
+    "maritime"
+  ],
+  "scale": "region",
+  "era": "present",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "KaptaiLake/Central/1010",
+  "added": "2026-12-31"
+}

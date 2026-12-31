@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://lumea-antica.pages.dev",
+  "title": "The Ancient World",
+  "description": "Rome in AD 320, Athens in AD 175 and Babylon in 570 BC, reconstructed to explore.",
+  "place": {
+    "name": "Rome",
+    "region": "Lazio",
+    "country": "IT",
+    "lat": 41.89,
+    "lon": 12.492
+  },
+  "rings": [
+    "walking",
+    "city"
+  ],
+  "scale": "city",
+  "era": "320",
+  "author": {
+    "name": "a maker on r/threejs"
+  },
+  "claimed": false,
+  "source": "seed",
+  "address": "Rome/Central/1011",
+  "added": "2026-12-31"
+}
