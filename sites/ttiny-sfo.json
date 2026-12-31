@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/site.schema.json",
+  "url": "https://tinysfo.com",
+  "title": "Ttiny SFO",
+  "description": "This is a small live model of SFO. Most things (planes, trains, ATC) are live. There are lots of easter eggs... so enjoy exploring!",
+  "place": {
+    "name": "SFO",
+    "lat": 37.619,
+    "lon": -122.375
+  },
+  "rings": [
+    "aviation",
+    "transit"
+  ],
+  "scale": "grounds",
+  "era": "present",
+  "tags": [
+    "airport",
+    "tiny",
+    "threejs"
+  ],
+  "author": {
+    "name": "Eliot Hertenstein",
+    "url": "https://eliothertenstein.com/"
+  },
+  "claimed": true,
+  "badge": false,
+  "source": "web",
+  "address": "BayArea/SFO/1003",
+  "added": "2026-12-31",
+  "editKey": "sha256:bf38499fcfbea3e11a3da8c28fc6d7fdaa83ea9da329940ee32e4fe4c7766feb"
+}
