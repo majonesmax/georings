@@ -7,6 +7,8 @@ export class Conflict extends Error {}
 
 const b64decode = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
 
+const BOT = { name: 'georings-bot', email: '41898282+github-actions[bot]@users.noreply.github.com' };
+
 export class GitHub {
   constructor({ api = 'https://api.github.com', repo, branch = 'main', token, fetch: f = (...a) => fetch(...a) }) {
     this.api = api.replace(/\/$/, '');
@@ -74,7 +76,8 @@ export class GitHub {
         ? { path: c.path, mode: '100644', type: 'blob', sha: null }
         : { path: c.path, mode: '100644', type: 'blob', content: c.content })),
     });
-    const commit = await this.req('POST', '/git/commits', { message, tree: tree.sha, parents: [base] });
+    // Signed as the bot, not as the token's owner, so no one's name lands in the public history.
+    const commit = await this.req('POST', '/git/commits', { message, tree: tree.sha, parents: [base], author: BOT, committer: BOT });
     return commit.sha;
   }
 
