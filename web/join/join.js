@@ -7,7 +7,16 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 renderFields($('fields'), TYPE);
 
+// The home rule only applies, and is only asked, when the Home line is picked.
 const form = $('join');
+function homeRule() {
+  const home = !!form.querySelector('input[name="rings"][value="home"]:checked');
+  $('rule-home').hidden = !home;
+  form.elements['rule-home'].required = home;
+}
+form.addEventListener('change', homeRule);
+homeRule();
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!form.checkValidity()) { form.reportValidity(); return; }

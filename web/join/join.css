@@ -94,3 +94,5 @@ body.page { overflow: auto; }
   .ledger th { display: block; width: auto; border: 0; padding-bottom: 0; }
   .ledger td { display: block; }
 }
+
+.station-form [hidden] { display: none !important; }
